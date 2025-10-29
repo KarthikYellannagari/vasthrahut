@@ -25,7 +25,7 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
             </h2>
             <Button variant="ghost" asChild>
                 <Link href="/shop/featured">
-                    View All <ArrowRight className="ml-2 h-4 w-4" />
+                    View All <ArrowRight className="ml-2 h-3 w-3" />
                 </Link>
             </Button>
         </div>
@@ -46,8 +46,8 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="hidden sm:flex" />
-          <CarouselNext className="hidden sm:flex" />
+          <CarouselPrevious className="hidden h-8 w-8 sm:flex" />
+          <CarouselNext className="hidden h-8 w-8 sm:flex" />
         </Carousel>
       </div>
     </section>

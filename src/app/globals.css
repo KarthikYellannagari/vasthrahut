@@ -72,11 +72,15 @@
   }
   body {
     @apply bg-background text-foreground;
+    @apply bg-gradient-to-br from-rose-100 to-teal-100;
+  }
+  .dark body {
+    @apply bg-gradient-to-br from-gray-900 via-purple-900 to-gray-800;
   }
 }
 
 @layer utilities {
   .glassmorphism {
-    @apply bg-background/80 backdrop-blur-sm;
+    @apply bg-background/80 backdrop-blur-lg;
   }
 }
