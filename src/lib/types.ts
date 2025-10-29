@@ -40,7 +40,7 @@ export interface Product {
   name: string;
   description: string;
   price: number;
-  images: { id: string; hint: string }[];
+  images: { url: string; hint: string }[];
   category: 'men' | 'women' | 'kids' | 'featured';
   tags: string[];
   stock: number;

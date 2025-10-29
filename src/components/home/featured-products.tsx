@@ -25,7 +25,7 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
             </h2>
             <Button variant="ghost" asChild>
                 <Link href="/shop/featured">
-                    View All <ArrowRight className="ml-2 h-3 w-3" />
+                    View All <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
             </Button>
         </div>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Product } from "@/lib/types";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -10,12 +9,8 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const placeholderImage = PlaceHolderImages.find(
-    (img) => img.id === product.images[0]?.id
-  );
-  
-  const imageUrl = placeholderImage?.imageUrl || "https://picsum.photos/seed/placeholder/600/800";
-  const imageHint = placeholderImage?.imageHint || "product image";
+  const imageUrl = product.images?.[0]?.url || "https://picsum.photos/seed/placeholder/600/800";
+  const imageHint = product.images?.[0]?.hint || "product image";
 
   return (
     <Link href={`/product/${product.id}`} className="group block">
@@ -38,7 +33,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
           <div className="flex justify-between items-end mt-4">
              <p className="font-bold text-xl text-primary">${product.price.toFixed(2)}</p>
-             {product.tags.includes('new') && <Badge>New</Badge>}
+             {product.tags?.includes('new') && <Badge>New</Badge>}
           </div>
         </CardContent>
       </Card>

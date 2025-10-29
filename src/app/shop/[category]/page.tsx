@@ -1,5 +1,6 @@
-import { products } from "@/lib/products";
-import { ProductCard } from "@/components/products/product-card";
+'use client';
+
+import { ProductCard } from '@/components/products/product-card';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -7,8 +8,12 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { notFound } from "next/navigation";
+} from '@/components/ui/breadcrumb';
+import { notFound } from 'next/navigation';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, query, where } from 'firebase/firestore';
+import type { Product } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
 type CategoryPageProps = {
   params: {
@@ -16,26 +21,38 @@ type CategoryPageProps = {
   };
 };
 
-export async function generateMetadata({ params }: CategoryPageProps) {
-    const categoryName = params.category.charAt(0).toUpperCase() + params.category.slice(1);
-    return {
-        title: `${categoryName} Collection - Vasthrahut`,
-        description: `Shop the latest ${categoryName} fashion at Vasthrahut.`,
-    }
+function ProductGridSkeleton() {
+    return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            {[...Array(8)].map((_, i) => (
+                <div key={i} className="space-y-2">
+                    <Skeleton className="aspect-[3/4] w-full" />
+                    <Skeleton className="h-6 w-3/4" />
+                    <Skeleton className="h-5 w-1/4" />
+                </div>
+            ))}
+        </div>
+    )
 }
 
 export default function CategoryPage({ params }: CategoryPageProps) {
   const { category } = params;
-  const validCategories = ["men", "women", "kids", "featured"];
+  const validCategories = ['men', 'women', 'kids', 'featured'];
 
-  if (!validCategories.includes(category)) {
+  const firestore = useFirestore();
+  const productsRef = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
+  
+  const categoryQuery = useMemoFirebase(() => {
+    if (!productsRef) return null;
+    return query(productsRef, where('category', '==', category));
+  }, [productsRef, category]);
+
+  const { data: filteredProducts, isLoading } = useCollection<Product>(categoryQuery);
+
+  if (!validCategories.includes(category) && !isLoading) {
     notFound();
   }
 
-  const filteredProducts = products.filter(
-    (product) => product.category === category || (category === 'featured' && product.category === 'featured')
-  );
-  
   const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
 
   return (
@@ -63,19 +80,23 @@ export default function CategoryPage({ params }: CategoryPageProps) {
 
       {/* TODO: Add filtering and sorting UI here */}
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-        {filteredProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
-
-      {filteredProducts.length === 0 && (
-        <div className="text-center py-16">
-            <h2 className="text-2xl font-semibold">No Products Found</h2>
-            <p className="text-muted-foreground mt-2">
-                There are currently no products in the {categoryName} collection.
-            </p>
-        </div>
+      {isLoading ? <ProductGridSkeleton /> : (
+        <>
+            {filteredProducts && filteredProducts.length > 0 ? (
+                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    {filteredProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                    ))}
+                </div>
+            ) : (
+                <div className="text-center py-16">
+                    <h2 className="text-2xl font-semibold">No Products Found</h2>
+                    <p className="text-muted-foreground mt-2">
+                        There are currently no products in the {categoryName} collection.
+                    </p>
+                </div>
+            )}
+        </>
       )}
     </div>
   );
