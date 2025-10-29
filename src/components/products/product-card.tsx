@@ -14,7 +14,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Link href={`/product/${product.id}`} className="group block">
-      <Card className="overflow-hidden transition-all duration-200 group-hover:shadow-xl h-full flex flex-col">
+      <Card className="overflow-hidden transition-all duration-300 group-hover:shadow-xl h-full flex flex-col rounded-2xl group-hover:-translate-y-2">
         <div className="overflow-hidden">
           <Image
             src={imageUrl}
