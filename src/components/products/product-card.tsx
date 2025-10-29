@@ -3,25 +3,25 @@ import Image from "next/image";
 import type { Product } from "@/lib/types";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Star } from "lucide-react";
 
 interface ProductCardProps {
   product: Product;
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const imageUrl = product.images?.[0]?.url || "https://picsum.photos/seed/placeholder/600/800";
+  const imageUrl = product.images?.[0]?.url || "https://picsum.photos/seed/placeholder/800/1200";
   const imageHint = product.images?.[0]?.hint || "product image";
 
   return (
     <Link href={`/product/${product.id}`} className="group block">
-      <Card className="overflow-hidden transition-all duration-300 group-hover:shadow-xl h-full flex flex-col rounded-2xl group-hover:-translate-y-2">
-        <div className="overflow-hidden">
+      <Card className="overflow-hidden transition-all duration-300 group-hover:shadow-xl h-full flex flex-col rounded-2xl group-hover:-translate-y-1">
+        <div className="overflow-hidden aspect-[3/4] relative">
           <Image
             src={imageUrl}
             alt={product.name}
-            width={600}
-            height={800}
-            className="object-cover w-full h-full aspect-[3/4] transition-transform duration-300 group-hover:scale-105"
+            fill
+            className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
             style={{ willChange: "transform" }}
             data-ai-hint={imageHint}
           />
@@ -29,11 +29,14 @@ export function ProductCard({ product }: ProductCardProps) {
         <CardContent className="p-4 flex-grow flex flex-col">
           <div className="flex-grow">
             <h3 className="font-semibold text-lg leading-tight truncate">{product.name}</h3>
-            <p className="text-sm text-muted-foreground capitalize">{product.category}</p>
+            <p className="text-sm text-muted-foreground capitalize">{product.fabric}</p>
           </div>
           <div className="flex justify-between items-end mt-4">
-             <p className="font-bold text-xl text-primary">${product.price.toFixed(2)}</p>
-             {product.tags?.includes('new') && <Badge>New</Badge>}
+            <p className="font-bold text-xl text-primary">${product.price.toFixed(2)}</p>
+            <div className="flex items-center gap-1">
+              <Star className="w-4 h-4 text-yellow-400 fill-yellow-400"/>
+              <span className="text-sm font-medium text-muted-foreground">{product.rating.toFixed(1)}</span>
+            </div>
           </div>
         </CardContent>
       </Card>

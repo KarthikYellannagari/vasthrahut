@@ -13,7 +13,7 @@ import { notFound } from 'next/navigation';
 import { products } from '@/lib/products';
 import type { Product } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 
 type CategoryPageProps = {
   params: {
@@ -39,17 +39,21 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   const { category } = params;
   const validCategories = ['men', 'women', 'kids', 'featured'];
   
-  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  const filteredProducts = useMemo(() => {
+    if (category === 'all') {
+      return products;
+    }
+    return products.filter((p) => p.category === category);
+  }, [category]);
+
 
   useEffect(() => {
     setIsLoading(true);
-    // Simulate fetching data
     const timer = setTimeout(() => {
-        const prods = products.filter((p) => p.category === category);
-        setFilteredProducts(prods);
         setIsLoading(false);
-    }, 500); // Simulate network delay
+    }, 500); 
 
     return () => clearTimeout(timer);
   }, [category]);

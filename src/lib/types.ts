@@ -12,6 +12,8 @@
  *   - stock: number
  *   - sizes: array of strings
  *   - colors: array of strings
+ *   - fabric: string
+ *   - rating: number
  *   - createdAt: timestamp
  * 
  * /users/{userId}
@@ -42,10 +44,13 @@ export interface Product {
   price: number;
   images: { url: string; hint: string }[];
   category: 'men' | 'women' | 'kids' | 'featured';
+  subcategory?: string;
   tags: string[];
   stock: number;
   sizes: string[];
   colors: string[];
+  fabric: string;
+  rating: number;
 }
 
 export interface CartItem {
