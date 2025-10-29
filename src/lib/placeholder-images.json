@@ -1,3 +1,124 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Stylish woman in a summer dress",
+      "imageUrl": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGZhc2hpb258ZW58MHx8fHwxNzYxNjU3ODQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman fashion"
+    },
+    {
+      "id": "men-1",
+      "description": "Man in a casual denim jacket",
+      "imageUrl": "https://images.unsplash.com/photo-1632737666951-fd42a85f5067?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBjYXN1YWx8ZW58MHx8fHwxNzYxNjc1MjAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man casual"
+    },
+    {
+      "id": "men-2",
+      "description": "Man wearing a formal suit",
+      "imageUrl": "https://images.unsplash.com/photo-1613181013804-1dcba09e6a9d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBzdWl0fGVufDB8fHx8MTc2MTY5NzAwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man suit"
+    },
+    {
+      "id": "men-3",
+      "description": "Man in a traditional kurta",
+      "imageUrl": "https://images.unsplash.com/photo-1560971608-b9ad469b8ec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjB0cmFkaXRpb25hbHxlbnwwfHx8fDE3NjE3MzY3MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man traditional"
+    },
+    {
+      "id": "men-4",
+      "description": "Man wearing a comfortable hoodie",
+      "imageUrl": "https://images.unsplash.com/photo-1636965354808-ee7b0efa66d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBob29kaWV8ZW58MHx8fHwxNzYxNzA4NTI2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man hoodie"
+    },
+    {
+      "id": "men-5",
+      "description": "Man in a crisp white shirt",
+      "imageUrl": "https://images.unsplash.com/photo-1630435664004-8e6d54780dd8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYW4lMjBzaGlydHxlbnwwfHx8fDE3NjE2NTg1NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man shirt"
+    },
+    {
+      "id": "women-1",
+      "description": "Woman in an elegant evening gown",
+      "imageUrl": "https://images.unsplash.com/photo-1597393931076-df9825ceccbe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMGdvd258ZW58MHx8fHwxNzYxNzM2NzA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman gown"
+    },
+    {
+      "id": "women-2",
+      "description": "Woman wearing a traditional saree",
+      "imageUrl": "https://images.unsplash.com/photo-1680711552836-5f2567e02c36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBzYXJlZXxlbnwwfHx8fDE3NjE2NjIzNTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman saree"
+    },
+    {
+      "id": "women-3",
+      "description": "Woman in a chic business suit",
+      "imageUrl": "https://images.unsplash.com/photo-1627161683077-e34782c24d81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGJ1c2luZXNzfGVufDB8fHx8MTc2MTY1OTQ0NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman business"
+    },
+    {
+      "id": "women-4",
+      "description": "Woman wearing a casual summer top",
+      "imageUrl": "https://images.unsplash.com/photo-1522814806012-713e6f802e44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGNhc3VhbHxlbnwwfHx8fDE3NjE2MjcyMzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman casual"
+    },
+    {
+      "id": "women-5",
+      "description": "Woman in a stylish trench coat",
+      "imageUrl": "https://images.unsplash.com/photo-1554701228-869c34a3a49f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3b21hbiUyMGNvYXR8ZW58MHx8fHwxNzYxNjU4NTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman coat"
+    },
+    {
+      "id": "kids-1",
+      "description": "Boy in a colorful t-shirt",
+      "imageUrl": "https://images.unsplash.com/photo-1747094600551-25d1cdddd46c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Ym95JTIwdC1zaGlydHxlbnwwfHx8fDE3NjE3MzY3MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "boy t-shirt"
+    },
+    {
+      "id": "kids-2",
+      "description": "Girl in a cute party dress",
+      "imageUrl": "https://images.unsplash.com/photo-1618232468971-54188a224417?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnaXJsJTIwZHJlc3N8ZW58MHx8fHwxNzYxNjg3OTM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "girl dress"
+    },
+    {
+      "id": "kids-3",
+      "description": "Boy wearing a denim overall",
+      "imageUrl": "https://images.unsplash.com/photo-1647621102716-4597241ab19c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxraWQlMjBkZW5pbXxlbnwwfHx8fDE3NjE3MzY3MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kid denim"
+    },
+    {
+      "id": "kids-4",
+      "description": "Girl in a warm winter jacket",
+      "imageUrl": "https://images.unsplash.com/photo-1673042949308-b7b90bcafeb3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxnaXJsJTIwamFja2V0fGVufDB8fHx8MTc2MTczNjcwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "girl jacket"
+    },
+    {
+      "id": "kids-5",
+      "description": "Toddler in a onesie",
+      "imageUrl": "https://images.unsplash.com/photo-1746186039679-e6870b0373ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0b2RkbGVyJTIwb25lc2llfGVufDB8fHx8MTc2MTczNjcwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "toddler onesie"
+    },
+    {
+      "id": "featured-1",
+      "description": "Couple in matching outfits",
+      "imageUrl": "https://images.unsplash.com/photo-1598792567922-6b62685a99ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb3VwbGUlMjBmYXNoaW9ufGVufDB8fHx8MTc2MTczNjcwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "couple fashion"
+    },
+    {
+      "id": "featured-2",
+      "description": "Family posing in stylish clothes",
+      "imageUrl": "https://images.unsplash.com/photo-1636455688745-bf276db60e84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmYW1pbHklMjBmYXNoaW9ufGVufDB8fHx8MTc2MTczNjcwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "family fashion"
+    },
+    {
+      "id": "featured-3",
+      "description": "Woman in a vibrant floral dress",
+      "imageUrl": "https://images.unsplash.com/photo-1589449729976-9819a90f2672?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGZsb3JhbHxlbnwwfHx8fDE3NjE3MzY3MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman floral"
+    },
+    {
+      "id": "about-us",
+      "description": "A diverse group of team members collaborating",
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dGVhbSUyMGNvbGxhYm9yYXRpb258ZW58MHx8fHwxNzYxNzMzMDc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "team collaboration"
+    }
+  ]
 }

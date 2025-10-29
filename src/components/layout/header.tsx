@@ -1,0 +1,106 @@
+"use client";
+
+import Link from "next/link";
+import {
+  Menu,
+  Search,
+  ShoppingCart,
+  User,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Logo } from "../logo";
+import { ThemeToggle } from "../theme-toggle";
+import { useCart } from "@/context/cart-context";
+import { Badge } from "../ui/badge";
+
+const navLinks = [
+  { href: "/shop/men", label: "Men" },
+  { href: "/shop/women", label: "Women" },
+  { href: "/shop/kids", label: "Kids" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+export default function Header() {
+  const { cartCount } = useCart();
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 glassmorphism">
+      <div className="container flex h-16 items-center">
+        <div className="mr-4 hidden md:flex">
+          <Logo />
+        </div>
+        
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden mr-2"
+              aria-label="Toggle Navigation"
+            >
+              <Menu className="h-6 w-6" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-[300px] sm:w-[400px]">
+            <nav className="flex flex-col gap-4 mt-8">
+              <Logo className="mb-4" />
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-lg font-medium text-foreground/80 transition-colors hover:text-foreground"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </SheetContent>
+        </Sheet>
+        
+        <div className="flex items-center justify-between w-full">
+            <nav className="hidden md:flex items-center gap-6 text-sm">
+            {navLinks.map((link) => (
+                <Link
+                key={link.href}
+                href={link.href}
+                className="transition-colors text-foreground/60 hover:text-foreground/80"
+                >
+                {link.label}
+                </Link>
+            ))}
+            </nav>
+
+            <div className="md:hidden">
+              <Logo />
+            </div>
+
+            <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" aria-label="Search">
+                <Search className="h-5 w-5" />
+            </Button>
+            <ThemeToggle />
+            <Button variant="ghost" size="icon" asChild aria-label="User Account">
+                <Link href="/login">
+                    <User className="h-5 w-5" />
+                </Link>
+            </Button>
+            <Button variant="ghost" size="icon" className="relative" asChild aria-label="Shopping Cart">
+                <Link href="/cart">
+                    <ShoppingCart className="h-5 w-5" />
+                    {cartCount > 0 && (
+                        <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 justify-center p-0 text-xs">{cartCount}</Badge>
+                    )}
+                </Link>
+            </Button>
+            </div>
+        </div>
+      </div>
+    </header>
+  );
+}
