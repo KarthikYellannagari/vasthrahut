@@ -1,13 +1,13 @@
 'use client';
 
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { HeroSection } from '@/components/home/hero-section';
 import { FeaturedProducts } from '@/components/home/featured-products';
 import { AboutSummary } from '@/components/home/about-summary';
 import { CategoryLinks } from '@/components/home/category-links';
-import { collection, query, where } from 'firebase/firestore';
 import type { Product } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
+import { products } from '@/lib/products';
+import { useState, useEffect } from 'react';
 
 function FeaturedProductsSkeleton() {
   return (
@@ -16,7 +16,7 @@ function FeaturedProductsSkeleton() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
         {[...Array(4)].map((_, i) => (
           <div key={i} className="space-y-2">
-            <Skeleton className="aspect-[3/4] w-full" />
+            <Skeleton className="aspect-[3/4] w-full rounded-2xl" />
             <Skeleton className="h-6 w-3/4" />
             <Skeleton className="h-5 w-1/4" />
           </div>
@@ -28,20 +28,20 @@ function FeaturedProductsSkeleton() {
 
 
 export default function HomePage() {
-  const firestore = useFirestore();
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const productsRef = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return collection(firestore, 'products');
-  }, [firestore]);
+  useEffect(() => {
+    setIsLoading(true);
+    // Simulate fetching data
+    const timer = setTimeout(() => {
+        const prods = products.filter(p => p.category === 'featured');
+        setFeaturedProducts(prods);
+        setIsLoading(false);
+    }, 500); // Simulate network delay
 
-  const featuredQuery = useMemoFirebase(() => {
-    if (!productsRef) return null;
-    return query(productsRef, where('category', '==', 'featured'));
-  }, [productsRef]);
-
-  const { data: featuredProducts, isLoading } = useCollection<Product>(featuredQuery);
-
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <>

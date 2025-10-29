@@ -10,10 +10,10 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import { notFound } from 'next/navigation';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, where } from 'firebase/firestore';
+import { products } from '@/lib/products';
 import type { Product } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useEffect, useState } from 'react';
 
 type CategoryPageProps = {
   params: {
@@ -26,7 +26,7 @@ function ProductGridSkeleton() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
             {[...Array(8)].map((_, i) => (
                 <div key={i} className="space-y-2">
-                    <Skeleton className="aspect-[3/4] w-full" />
+                    <Skeleton className="aspect-[3/4] w-full rounded-2xl" />
                     <Skeleton className="h-6 w-3/4" />
                     <Skeleton className="h-5 w-1/4" />
                 </div>
@@ -38,16 +38,22 @@ function ProductGridSkeleton() {
 export default function CategoryPage({ params }: CategoryPageProps) {
   const { category } = params;
   const validCategories = ['men', 'women', 'kids', 'featured'];
-
-  const firestore = useFirestore();
-  const productsRef = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
   
-  const categoryQuery = useMemoFirebase(() => {
-    if (!productsRef) return null;
-    return query(productsRef, where('category', '==', category));
-  }, [productsRef, category]);
+  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const { data: filteredProducts, isLoading } = useCollection<Product>(categoryQuery);
+  useEffect(() => {
+    setIsLoading(true);
+    // Simulate fetching data
+    const timer = setTimeout(() => {
+        const prods = products.filter((p) => p.category === category);
+        setFilteredProducts(prods);
+        setIsLoading(false);
+    }, 500); // Simulate network delay
+
+    return () => clearTimeout(timer);
+  }, [category]);
+
 
   if (!validCategories.includes(category) && !isLoading) {
     notFound();
