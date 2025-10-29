@@ -19,14 +19,15 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Link href={`/product/${product.id}`} className="group block">
-      <Card className="overflow-hidden transition-all duration-300 group-hover:shadow-xl h-full flex flex-col">
+      <Card className="overflow-hidden transition-all duration-200 group-hover:shadow-xl h-full flex flex-col">
         <div className="overflow-hidden">
           <Image
             src={imageUrl}
             alt={product.name}
             width={600}
             height={800}
-            className="object-cover w-full h-full aspect-[3/4] transition-transform duration-500 group-hover:scale-105"
+            className="object-cover w-full h-full aspect-[3/4] transition-transform duration-300 group-hover:scale-105"
+            style={{ willChange: "transform" }}
             data-ai-hint={imageHint}
           />
         </div>

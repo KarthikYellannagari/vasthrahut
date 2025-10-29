@@ -26,7 +26,7 @@ export function HeroSection() {
         <p className="max-w-2xl mx-auto text-lg md:text-xl text-white/90 mb-8 drop-shadow-md">
           Discover the latest trends and timeless classics for men, women, and kids. Quality apparel for every moment of your life.
         </p>
-        <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-transform duration-300 hover:scale-105">
+        <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-transform duration-200 hover:scale-105" style={{ willChange: "transform" }}>
           <Link href="/shop/featured">Shop Now</Link>
         </Button>
       </div>

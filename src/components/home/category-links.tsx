@@ -44,14 +44,15 @@ export function CategoryLinks() {
                     src={image?.imageUrl || `https://picsum.photos/seed/${category.imageId}/600/800`}
                     alt={`Shop ${category.name}`}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    style={{ willChange: "transform" }}
                     data-ai-hint={category.imageHint}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                   <div className="absolute bottom-0 left-0 p-6 text-white">
                     <h3 className="text-3xl font-bold">{category.name}</h3>
                     <div className="flex items-center mt-2 text-primary group-hover:underline">
-                      Shop Now <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      Shop Now <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </div>
                   </div>
                 </Card>
