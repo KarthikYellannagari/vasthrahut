@@ -1,0 +1,124 @@
+/**
+ * @file This ruleset enforces a strict user-ownership model for user-specific data
+ *       (cart items, orders) and allows public read access to product information.
+ *
+ * @dataStructure
+ *  - /products/{productId}: Stores product information, publicly readable.
+ *  - /users/{userId}: Stores user profile information, owner-only access.
+ *  - /users/{userId}/cart_items/{cartItemId}: Stores cart items, owner-only access.
+ *  - /users/{userId}/orders/{orderId}: Stores order history, owner-only access.
+ *  - /orders/{orderId}/order_items/{orderItemId}: Stores individual items within an order, owner-only access.
+ *  - /contact_form_submissions/{submissionId}: Stores contact form submissions. Requires admin privileges for modification.
+ *
+ * @keySecurityDecisions
+ *  - Products are publicly readable but require admin privileges for modification (admin privileges not explicitly modeled).
+ *  - User-specific data (carts, orders) is secured via path-based rules, ensuring only the user can access their data.
+ *  - Listing all users is disallowed for privacy.
+ *
+ * @denormalizationForAuthorization
+ *  - Path-based ownership is used for user-specific data to avoid costly `get()` calls.
+ *    The userId is encoded in the path (/users/{userId}/...) and compared against `request.auth.uid`.
+ *    The path ownership approach avoids the need to duplicate a userId field within the document data.
+ *
+ * @structuralSegregation
+ *  - Public product data is stored in a top-level collection (/products), while private user data is stored under
+ *    the /users/{userId} path. This segregation simplifies access control and improves query performance.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Allows anyone to read product information, but restricts write access.
+     * @path /products/{productId}
+     * @allow (get, list) User is unauthenticated.
+     * @deny (create, update, delete) User is unauthenticated.
+     * @principle Allows public read access to products while restricting writes.
+     */
+    match /products/{productId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // TODO: Add admin role check for product modifications.
+    }
+
+    /**
+     * @description Allows a user to create their own user document, and restricts all other access.
+     * @path /users/{userId}
+     * @allow (create) User 'abc' can create document '/users/abc'.
+     * @deny (create) User 'abc' cannot create document '/users/def'.
+     * @deny (get, list, update, delete) No one can read, list, update, or delete user profiles.
+     * @principle Restricts access to user profiles to the owner only.
+     */
+    match /users/{userId} {
+      allow create: if isOwner(userId);
+      allow get, list, update, delete: if false;
+    }
+
+    /**
+     * @description Allows a user to manage their own cart items.
+     * @path /users/{userId}/cart_items/{cartItemId}
+     * @allow (create, get, list, update, delete) User 'abc' can manage cart item '/users/abc/cart_items/123'.
+     * @deny (create, get, list, update, delete) User 'abc' cannot manage cart item '/users/def/cart_items/123'.
+     * @principle Restricts access to cart items to the owner only.
+     */
+    match /users/{userId}/cart_items/{cartItemId} {
+      allow create: if isOwner(userId);
+      allow get, list: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows a user to manage their own orders.
+     * @path /users/{userId}/orders/{orderId}
+     * @allow (create, get, list, update, delete) User 'abc' can manage order '/users/abc/orders/123'.
+     * @deny (create, get, list, update, delete) User 'abc' cannot manage order '/users/def/orders/123'.
+     * @principle Restricts access to orders to the owner only.
+     */
+    match /users/{userId}/orders/{orderId} {
+      allow create: if isOwner(userId);
+      allow get, list: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows access to order items only to the order owner.
+     * @path /orders/{orderId}/order_items/{orderItemId}
+     * @allow (get) If the requesting user owns order '/orders/{orderId}'.
+     * @deny (create, list, update, delete) All users cannot create, list, update, or delete order_items.
+     * @principle Enforces that order items are only readable by someone with access to the parent order.
+     */
+    match /orders/{orderId}/order_items/{orderItemId} {
+      allow get: if false; // TODO: Add the logic for get operation.
+      allow list: if false; // Listing order items at this path is not appropriate.
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Allows anyone to create a contact form submission but restricts reading, updating and deleting.
+     * @path /contact_form_submissions/{submissionId}
+     * @allow (create) Any unauthenticated user can submit contact form.
+     * @deny (get, list, update, delete) No one can read, list, update, or delete contact form submissions.
+     * @principle Allows public creation but restricts all other access.
+     */
+    match /contact_form_submissions/{submissionId} {
+      allow create: if true;
+      allow get, list, update, delete: if false; // TODO: Add admin role check for viewing contact form submissions.
+    }
+  }
+
+  // Helper function to determine if the user is signed in.
+  function isSignedIn() {
+    return request.auth != null;
+  }
+
+  // Helper function to determine if the user is the owner of the resource.
+  function isOwner(userId) {
+    return isSignedIn() && request.auth.uid == userId;
+  }
+
+  // Helper function to determine if the user is the owner of an existing resource.
+  function isExistingOwner(userId) {
+    return isSignedIn() && request.auth.uid == userId && resource != null;
+  }
+}
