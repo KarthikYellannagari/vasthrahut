@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { products } from '@/lib/products';
@@ -107,9 +107,24 @@ export default function ProductDetailPage() {
   const [mainImage, setMainImage] = useState(product?.images[0]?.url);
   const [isInWishlist, setIsInWishlist] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
-
-
   const { addToCart } = useCart();
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    // Pre-load the audio on the client-side
+    audioRef.current = new Audio('https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg');
+  }, []);
+
+  const playSound = () => {
+    if (audioRef.current) {
+      audioRef.current.currentTime = 0; // Rewind to the start
+      audioRef.current.play().catch(error => {
+        // Autoplay can be blocked by the browser, so we log the error silently
+        console.error("Audio playback failed:", error);
+      });
+    }
+  };
+
 
   if (!product) {
     notFound();
@@ -124,6 +139,7 @@ export default function ProductDetailPage() {
   const handleToggleWishlist = () => {
     if (!isInWishlist) {
       setIsAnimating(true);
+      playSound();
       setTimeout(() => setIsAnimating(false), 600); // Duration of the animation
     }
     setIsInWishlist(!isInWishlist);
@@ -342,3 +358,5 @@ export default function ProductDetailPage() {
     </div>
   );
 }
+
+    
