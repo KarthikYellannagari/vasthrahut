@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export function HeroSection() {
   return (
     <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-white overflow-hidden">
-      <div className="absolute inset-0 z-0 bg-background">
+      <div className="absolute inset-0 z-0">
         <video
           autoPlay
           loop
