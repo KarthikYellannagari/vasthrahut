@@ -54,30 +54,32 @@ export default function CategoryPage() {
   const isWomenCategory = category === 'women';
   const isKidsCategory = category === 'kids';
 
+  const isSpecialCategory = isMenCategory || isWomenCategory || isKidsCategory;
+
   return (
     <div className={cn("relative container py-8 transition-all duration-300 overflow-hidden", 
-      (isMenCategory || isWomenCategory || isKidsCategory) && "bg-gradient-to-br from-black via-blue-900/50 to-black dark:from-black dark:via-blue-950/70 dark:to-black rounded-3xl my-4",
+      isSpecialCategory && "cosmic-bg rounded-3xl my-4",
       isKidsCategory && "kids-bg-animate"
     )}>
        <div className="relative z-10">
         <Breadcrumb className="mb-8">
             <BreadcrumbList>
             <BreadcrumbItem>
-                <BreadcrumbLink href="/" className={cn((isMenCategory || isWomenCategory || isKidsCategory) && "text-white/60 hover:text-white")}>Home</BreadcrumbLink>
+                <BreadcrumbLink href="/" className={cn(isSpecialCategory && "text-white/60 hover:text-white")}>Home</BreadcrumbLink>
             </BreadcrumbItem>
-            <BreadcrumbSeparator className={cn((isMenCategory || isWomenCategory || isKidsCategory) && "text-white/60")} />
+            <BreadcrumbSeparator className={cn(isSpecialCategory && "text-white/60")} />
             <BreadcrumbItem>
-                <BreadcrumbLink href="/shop/featured" className={cn((isMenCategory || isWomenCategory || isKidsCategory) && "text-white/60 hover:text-white")}>Shop</BreadcrumbLink>
+                <BreadcrumbLink href="/shop/featured" className={cn(isSpecialCategory && "text-white/60 hover:text-white")}>Shop</BreadcrumbLink>
             </BreadcrumbItem>
-            <BreadcrumbSeparator className={cn((isMenCategory || isWomenCategory || isKidsCategory) && "text-white/60")} />
+            <BreadcrumbSeparator className={cn(isSpecialCategory && "text-white/60")} />
             <BreadcrumbItem>
-                <BreadcrumbPage className={cn((isMenCategory || isWomenCategory || isKidsCategory) && "text-white")}>{categoryName}</BreadcrumbPage>
+                <BreadcrumbPage className={cn(isSpecialCategory && "text-white")}>{categoryName}</BreadcrumbPage>
             </BreadcrumbItem>
             </BreadcrumbList>
         </Breadcrumb>
         
-        <h1 className={cn("text-3xl font-bold tracking-tight mb-2", (isMenCategory || isWomenCategory || isKidsCategory) && "text-white animate-text-glow")}>{categoryName} Collection</h1>
-        <p className={cn("text-muted-foreground mb-8", (isMenCategory || isWomenCategory || isKidsCategory) && "text-white/80")}>
+        <h1 className={cn("text-3xl font-bold tracking-tight mb-2", isSpecialCategory && "text-white animate-text-glow")}>{categoryName} Collection</h1>
+        <p className={cn("text-muted-foreground mb-8", isSpecialCategory && "text-white/80")}>
             Explore our curated collection of apparel for {category.toLowerCase() === 'all' ? 'everyone' : categoryName.toLowerCase()}.
         </p>
 
@@ -90,7 +92,7 @@ export default function CategoryPage() {
                 ))}
             </div>
         ) : (
-            <div className={cn("text-center py-16", (isMenCategory || isWomenCategory || isKidsCategory) && "text-white/80")}>
+            <div className={cn("text-center py-16", isSpecialCategory && "text-white/80")}>
                 <h2 className="text-2xl font-semibold">No Products Found</h2>
                 <p className="mt-2">
                     There are currently no products in the {categoryName} collection.
