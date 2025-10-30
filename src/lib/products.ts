@@ -5,7 +5,7 @@ export const products: Product[] = [
   // --- MEN'S SHIRTS (NEW) ---
   {
     id: 'men-shirt-formal-blue',
-    name: 'Azure Cotton Formal Shirt',
+    name: 'Light Blue Cotton Formal Shirt',
     description: 'A crisp, light blue formal shirt made from 100% premium cotton. Features a button-down collar and a modern slim fit for a sharp, professional look.',
     price: 1499,
     images: [{ url: 'https://i.pinimg.com/736x/77/90/0a/77900ac0156261792fe55895dd502a05.jpg', hint: 'men fashion' }],
@@ -24,7 +24,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-shirt-checked-red',
-    name: 'Red & Black Checked Casual Shirt',
+    name: 'Red & Black Checked Flannel Shirt',
     description: 'A classic red and black checked shirt crafted from soft flannel. Perfect for a relaxed weekend look, offering both comfort and style.',
     price: 1299,
     images: [{ url: 'https://i.pinimg.com/736x/04/ba/46/04ba46bd3ecfe58f30f1c47820781227.jpg', hint: 'men fashion' }],
@@ -73,7 +73,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-shirt-party-floral',
-    name: 'Tropical Floral Party Shirt',
+    name: 'Navy Tropical Floral Print Shirt',
     description: 'Make a statement at any party with this navy-based tropical floral print shirt. Cut in a slim fit for a modern silhouette.',
     price: 1599,
     images: [{ url: 'https://i.pinimg.com/736x/57/08/5f/57085f31a17804021bc2cb795acdd349.jpg', hint: 'men fashion' }],
@@ -86,9 +86,9 @@ export const products: Product[] = [
     fabric: 'Viscose',
     rating: 4.5,
   },
-  {
+    {
     id: 'men-tshirt-oversized-mint',
-    name: 'Mint Oversized T-Shirt',
+    name: 'Mint Green Oversized T-Shirt',
     description: 'An oversized t-shirt in a refreshing mint green. Made from heavy-gauge cotton for a structured, modern streetwear look.',
     price: 999,
     images: [{ url: 'https://i.pinimg.com/1200x/40/f6/6f/40f66f8d6488e3f2f202d6cd35a8171e.jpg', hint: 'men fashion' }],
@@ -103,7 +103,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-tshirt-polo-navy',
-    name: 'Navy Polo T-Shirt',
+    name: 'Navy Blue Polo T-Shirt',
     description: 'A classic navy blue polo with white trim on the collar and sleeves. The perfect blend of smart and casual for any occasion.',
     price: 1199,
     images: [{ url: 'https://i.pinimg.com/736x/7b/32/34/7b323465589bd0875d2743f2edf853ae.jpg', hint: 'men fashion' }],
@@ -133,7 +133,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-shirt-striped-grey',
-    name: 'Minimal Striped Half-Sleeve Shirt',
+    name: 'Grey Striped Half-Sleeve Shirt',
     description: 'A clean and minimal half-sleeve shirt with subtle white and grey stripes. Perfect for a refined yet casual summer look.',
     price: 1399,
     images: [{ url: 'https://i.pinimg.com/736x/a7/50/a3/a750a305dbbd67caa29451a7dec13db1.jpg', hint: 'men fashion' }],
@@ -195,7 +195,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-pants-jeans-ripped',
-    name: 'Light Blue Ripped Jeans',
+    name: 'Light Blue Ripped Denim Jeans',
     description: 'Add an edge to your look with these light blue ripped jeans. Styled with fashionable tears for a contemporary streetwear aesthetic.',
     price: 2299,
     images: [{ url: 'https://i.pinimg.com/736x/37/65/a7/3765a7c005bf6d7be7aa21845406f31f.jpg', hint: 'men fashion' }],
@@ -240,7 +240,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-pants-joggers-black',
-    name: 'Black Athletic Joggers',
+    name: 'Black Athletic Jogger Pants',
     description: 'Comfortable and sleek black joggers with white side stripes. Perfect for the gym, running errands, or lounging in style.',
     price: 1499,
     images: [{ url: 'https://i.pinimg.com/736x/b1/88/78/b18878702d8751dff8e7053ee612190f.jpg', hint: 'men fashion' }],
