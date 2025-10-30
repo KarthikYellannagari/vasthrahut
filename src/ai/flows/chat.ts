@@ -8,13 +8,13 @@ import {z} from 'genkit';
 import {products} from '@/lib/products';
 import {Message} from '@/components/chatbot/chatbot';
 
-export const ChatInputSchema = z.object({
-  messages: z.array(z.custom<Message>()),
-});
-
-export const ChatOutputSchema = z.string();
-
 export async function chat(messages: Message[]): Promise<string> {
+  const ChatInputSchema = z.object({
+    messages: z.array(z.custom<Message>()),
+  });
+
+  const ChatOutputSchema = z.string();
+  
   // We only want to send the last 10 messages to keep the prompt concise.
   const history = messages.slice(-10);
 
