@@ -10,7 +10,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { notFound, useParams }s from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { products } from '@/lib/products';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useMemo } from 'react';
