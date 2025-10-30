@@ -10,7 +10,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { notFound, useParams } from 'next/navigation';
+import { notFound, useParams }s from 'next/navigation';
 import { products } from '@/lib/products';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useMemo } from 'react';
@@ -56,30 +56,29 @@ export default function CategoryPage() {
 
   return (
     <div className={cn("relative container py-8 transition-all duration-300 overflow-hidden", 
-      isMenCategory && "bg-gradient-to-br from-black via-blue-900/50 to-black dark:from-black dark:via-blue-950/70 dark:to-black rounded-3xl my-4",
-      isWomenCategory && "bg-gradient-to-br from-rose-100 via-violet-200 to-amber-50 dark:from-rose-900/50 dark:via-violet-900/50 dark:to-amber-900/50 rounded-3xl my-4 bg-[length:200%_200%] animate-gradient-flow",
-      isKidsCategory && "bg-gradient-to-br from-sky-200 via-yellow-100 to-sky-200 dark:from-sky-900/50 dark:via-yellow-900/50 dark:to-sky-900/50 rounded-3xl my-4 kids-bg-animate"
+      (isMenCategory || isWomenCategory || isKidsCategory) && "bg-gradient-to-br from-black via-blue-900/50 to-black dark:from-black dark:via-blue-950/70 dark:to-black rounded-3xl my-4",
+      isKidsCategory && "kids-bg-animate"
     )}>
        <div className="relative z-10">
         <Breadcrumb className="mb-8">
             <BreadcrumbList>
             <BreadcrumbItem>
-                <BreadcrumbLink href="/" className={cn(isMenCategory && "text-white/60 hover:text-white", isWomenCategory && "text-foreground/60 hover:text-foreground")}>Home</BreadcrumbLink>
+                <BreadcrumbLink href="/" className={cn((isMenCategory || isWomenCategory || isKidsCategory) && "text-white/60 hover:text-white")}>Home</BreadcrumbLink>
             </BreadcrumbItem>
-            <BreadcrumbSeparator className={cn(isMenCategory && "text-white/60", isWomenCategory && "text-foreground/60")} />
+            <BreadcrumbSeparator className={cn((isMenCategory || isWomenCategory || isKidsCategory) && "text-white/60")} />
             <BreadcrumbItem>
-                <BreadcrumbLink href="/shop/featured" className={cn(isMenCategory && "text-white/60 hover:text-white", isWomenCategory && "text-foreground/60 hover:text-foreground")}>Shop</BreadcrumbLink>
+                <BreadcrumbLink href="/shop/featured" className={cn((isMenCategory || isWomenCategory || isKidsCategory) && "text-white/60 hover:text-white")}>Shop</BreadcrumbLink>
             </BreadcrumbItem>
-            <BreadcrumbSeparator className={cn(isMenCategory && "text-white/60", isWomenCategory && "text-foreground/60")} />
+            <BreadcrumbSeparator className={cn((isMenCategory || isWomenCategory || isKidsCategory) && "text-white/60")} />
             <BreadcrumbItem>
-                <BreadcrumbPage className={cn(isMenCategory && "text-white", isWomenCategory && "text-foreground")}>{categoryName}</BreadcrumbPage>
+                <BreadcrumbPage className={cn((isMenCategory || isWomenCategory || isKidsCategory) && "text-white")}>{categoryName}</BreadcrumbPage>
             </BreadcrumbItem>
             </BreadcrumbList>
         </Breadcrumb>
         
-        <h1 className={cn("text-3xl font-bold tracking-tight mb-2", isMenCategory && "text-white animate-text-glow", isWomenCategory && "text-foreground", isKidsCategory && "text-foreground")}>{categoryName} Collection</h1>
-        <p className={cn("text-muted-foreground mb-8", isMenCategory && "text-white/80", isWomenCategory && "text-foreground/80")}>
-            Explore our curated collection of apparel for {categoryName.toLowerCase()}.
+        <h1 className={cn("text-3xl font-bold tracking-tight mb-2", (isMenCategory || isWomenCategory || isKidsCategory) && "text-white animate-text-glow")}>{categoryName} Collection</h1>
+        <p className={cn("text-muted-foreground mb-8", (isMenCategory || isWomenCategory || isKidsCategory) && "text-white/80")}>
+            Explore our curated collection of apparel for {category.toLowerCase() === 'all' ? 'everyone' : categoryName.toLowerCase()}.
         </p>
 
         {/* TODO: Add filtering and sorting UI here */}
@@ -91,9 +90,9 @@ export default function CategoryPage() {
                 ))}
             </div>
         ) : (
-            <div className="text-center py-16">
+            <div className={cn("text-center py-16", (isMenCategory || isWomenCategory || isKidsCategory) && "text-white/80")}>
                 <h2 className="text-2xl font-semibold">No Products Found</h2>
-                <p className="text-muted-foreground mt-2">
+                <p className="mt-2">
                     There are currently no products in the {categoryName} collection.
                 </p>
             </div>
