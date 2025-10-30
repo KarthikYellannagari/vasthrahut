@@ -3,8 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Product } from "@/lib/types";
 import { Card, CardContent } from "@/components/ui/card";
-import { Star, ShoppingCart } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { Star, ShoppingCart, Check } from "lucide-react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { Button } from "../ui/button";
 import { useCart } from "@/context/cart-context";
 
@@ -13,17 +13,24 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { addToCart } = useCart();
+  const { addToCart, cartItems } = useCart();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const fallbackImageUrl = "https://picsum.photos/seed/fallback/800/1200";
 
+  const isAdded = useMemo(() => 
+    cartItems.some(item => item.product.id === product.id),
+    [cartItems, product.id]
+  );
+
   const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
-    addToCart(product, product.sizes[0], product.colors[0]);
+    if (!isAdded) {
+      addToCart(product, product.sizes[0], product.colors[0]);
+    }
   };
   
   useEffect(() => {
@@ -72,13 +79,14 @@ export function ProductCard({ product }: ProductCardProps) {
           />
           <div className="absolute top-0 right-0 m-2">
              <Button
-                variant="default"
+                variant={isAdded ? "secondary" : "default"}
                 size="icon"
                 onClick={handleAddToCart}
                 className="rounded-full h-8 w-8 bg-primary/80 text-primary-foreground backdrop-blur-sm opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 hover:bg-primary"
-                aria-label="Add to cart"
+                aria-label={isAdded ? "Added to cart" : "Add to cart"}
+                disabled={isAdded}
               >
-                <ShoppingCart className="h-4 w-4" />
+                {isAdded ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
               </Button>
           </div>
         </div>
