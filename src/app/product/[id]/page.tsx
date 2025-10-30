@@ -106,7 +106,6 @@ export default function ProductDetailPage() {
   );
   
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const mainImage = product?.images[currentImageIndex]?.url;
 
   const [isInWishlist, setIsInWishlist] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -118,6 +117,12 @@ export default function ProductDetailPage() {
     audioRef.current = new Audio('https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg');
   }, []);
 
+  if (!product) {
+    notFound();
+  }
+
+  const mainImage = product.images[currentImageIndex]?.url;
+
   const playSound = () => {
     if (audioRef.current) {
       audioRef.current.currentTime = 0; // Rewind to the start
@@ -128,10 +133,6 @@ export default function ProductDetailPage() {
     }
   };
 
-
-  if (!product) {
-    notFound();
-  }
 
   const handleAddToCart = () => {
     if (product && selectedSize && selectedColor) {
@@ -377,5 +378,3 @@ export default function ProductDetailPage() {
     </div>
   );
 }
-
-    
