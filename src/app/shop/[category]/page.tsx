@@ -77,7 +77,7 @@ export default function CategoryPage() {
             </BreadcrumbList>
         </Breadcrumb>
         
-        <h1 className={cn("text-3xl font-bold tracking-tight mb-2", isMenCategory && "text-white", isWomenCategory && "text-foreground")}>{categoryName} Collection</h1>
+        <h1 className={cn("text-3xl font-bold tracking-tight mb-2", isMenCategory && "text-white animate-text-glow", isWomenCategory && "text-foreground", isKidsCategory && "text-foreground")}>{categoryName} Collection</h1>
         <p className={cn("text-muted-foreground mb-8", isMenCategory && "text-white/80", isWomenCategory && "text-foreground/80")}>
             Explore our curated collection of apparel for {categoryName.toLowerCase()}.
         </p>
