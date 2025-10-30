@@ -44,14 +44,14 @@ export default function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <header className={cn(
       "sticky top-0 z-50 w-full border-b transition-colors duration-300",
-      isScrolled ? "border-border/40 glassmorphism" : "border-transparent"
+      isScrolled ? "border-border/40 bg-background/80 backdrop-blur-lg" : "border-transparent"
     )}>
       <div className="container flex h-16 items-center">
         <div className="mr-4 hidden md:flex">

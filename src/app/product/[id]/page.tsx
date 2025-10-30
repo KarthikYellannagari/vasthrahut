@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { products } from '@/lib/products';
@@ -96,7 +96,8 @@ function ProductReviews({ product }: { product: Product }) {
 export default function ProductDetailPage() {
   const params = useParams();
   const productId = params.id as string;
-  const product = products.find((p) => p.id === productId);
+  
+  const product = useMemo(() => products.find((p) => p.id === productId), [productId]);
 
   const [selectedSize, setSelectedSize] = useState<string | undefined>(
     product?.sizes[0]
@@ -186,9 +187,9 @@ export default function ProductDetailPage() {
             <Image
               src={mainImage || product.images[0].url}
               alt={product.name}
-              width={1200}
-              height={1600}
+              fill
               className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+              priority
             />
              <div className="absolute inset-0 flex items-center justify-between px-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <Button size="icon" variant="ghost" className="bg-background/50 hover:bg-background/80 rounded-full h-8 w-8" onClick={handlePrevImage}>

@@ -82,7 +82,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <Card 
       ref={cardRef}
-      className="overflow-hidden transition-all duration-200 group/card h-full flex flex-col rounded-2xl bg-white/80 dark:bg-black/50 backdrop-blur-sm shadow-sm hover:shadow-2xl [transform-style:preserve-3d]"
+      className="overflow-hidden transition-all duration-200 group/card h-full flex flex-col rounded-2xl bg-card shadow-sm hover:shadow-2xl [transform-style:preserve-3d]"
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -95,7 +95,7 @@ export function ProductCard({ product }: ProductCardProps) {
             alt={product.name}
             fill
             className="object-cover w-full h-full transition-all duration-500 ease-in-out"
-            style={{ willChange: "transform" }}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             data-ai-hint={imageHint}
             onError={(e) => {
               (e.target as HTMLImageElement).src = fallbackImageUrl;

@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Providers } from './providers';
@@ -5,6 +6,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { FirebaseClientProvider } from '@/firebase';
 import { Chatbot } from '@/components/chatbot/chatbot';
+import Header from '@/components/layout/header';
+import Footer from '@/components/layout/footer';
 
 export const metadata: Metadata = {
   title: 'Vasthrahut - Modern Fashion for Everyone',
@@ -40,7 +43,9 @@ export default function RootLayout({
           <Providers>
             <div vaul-drawer-wrapper="">
               <div className="relative flex min-h-screen flex-col bg-background">
+                <Header />
                 {children}
+                <Footer />
                 <Chatbot />
               </div>
             </div>
