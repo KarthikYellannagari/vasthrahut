@@ -59,7 +59,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Card 
-      className="overflow-hidden transition-all duration-500 group/card h-full flex flex-col rounded-2xl bg-white/80 dark:bg-black/50 backdrop-blur-sm shadow-sm hover:shadow-xl hover:scale-105 [transform-style:preserve-3d] hover:[transform:rotateY(10deg)_rotateX(5deg)]"
+      className="overflow-hidden transition-all duration-300 group/card h-full flex flex-col rounded-2xl bg-white/80 dark:bg-black/50 backdrop-blur-sm shadow-sm hover:shadow-xl hover:scale-105 hover:-translate-y-2 [transform-style:preserve-3d]"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
