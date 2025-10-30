@@ -267,4 +267,24 @@
   .search-bar-glow:focus {
     box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--primary) / 0.5);
   }
+
+  /* Aurora background for login */
+  @keyframes aurora-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .aurora-bg {
+    background: linear-gradient(-45deg, #0f172a, #1e3a8a, #34d399, #059669);
+    background-size: 400% 400%;
+    animation: aurora-flow 15s ease infinite;
+  }
+
+  .dark .aurora-bg {
+    background: linear-gradient(-45deg, #020617, #0c0a24, #1e1b4b, #4c1d95);
+    background-size: 400% 400%;
+    animation: aurora-flow 15s ease infinite;
+  }
+
 }
