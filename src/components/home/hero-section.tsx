@@ -5,23 +5,7 @@ import { Button } from "@/components/ui/button";
 export function HeroSection() {
   return (
     <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-white overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover"
-          poster="https://storage.googleapis.com/studio-hosting-assets/freelancer-images/fabric_texture_1.jpg"
-        >
-          <source
-            src="https://storage.googleapis.com/studio-hosting-assets/freelancer-images/fabric_texture_1.mp4"
-            type="video/mp4"
-          />
-          Your browser does not support the video tag.
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-      </div>
+      <div className="absolute inset-0 z-0 bg-background/30" />
       <div className="relative z-10 text-center p-4">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-4 text-white drop-shadow-lg">
           Style Redefined, For You
