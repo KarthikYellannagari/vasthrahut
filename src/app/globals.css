@@ -71,22 +71,35 @@
   }
   body {
     @apply text-foreground;
-    background-color: hsl(var(--background));
-    background-image: url('https://storage.googleapis.com/studio-hosting-assets/freelancer-images/fabric_texture_1.jpg');
-    background-size: cover;
-    background-attachment: fixed;
-    background-position: center;
+    background-color: #f5f2e8;
+    background-image: 
+        linear-gradient(135deg, rgba(245, 235, 215, 0.8) 0%, rgba(224, 203, 168, 0.5) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(245, 235, 215, 0.8) 0%, rgba(224, 203, 168, 0.5) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(245, 235, 215, 0.8) 0%, rgba(224, 203, 168, 0.5) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(245, 235, 215, 0.8) 0%, rgba(224, 203, 168, 0.5) 25%, transparent 25%);
+    background-size: 100px 100px;
+    animation: fabric-flow 25s linear infinite;
     transition: background-color 0.5s ease-in-out;
   }
   .dark body {
-    background-color: hsl(var(--background));
-    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://storage.googleapis.com/studio-hosting-assets/freelancer-images/fabric_texture_1.jpg');
+     background-color: #2c2a24;
+    background-image: 
+        linear-gradient(135deg, rgba(50, 45, 35, 0.8) 0%, rgba(30, 25, 15, 0.5) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(50, 45, 35, 0.8) 0%, rgba(30, 25, 15, 0.5) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(50, 45, 35, 0.8) 0%, rgba(30, 25, 15, 0.5) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(50, 45, 35, 0.8) 0%, rgba(30, 25, 15, 0.5) 25%, transparent 25%);
+    background-size: 100px 100px;
   }
 }
 
 @layer utilities {
   .glassmorphism {
     @apply bg-background/80 backdrop-blur-lg;
+  }
+  
+  @keyframes fabric-flow {
+    0% { background-position: 0px 0px, 0px 50px, 50px -50px, -50px 0px; }
+    100% { background-position: 100px 100px, 100px 150px, 150px -150px, -150px 100px; }
   }
 
   @keyframes fly-away {
@@ -302,6 +315,3 @@
     animation: cosmic-flow 30s ease infinite;
   }
 }
-
-    
-    
