@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Bot, X, Send, User } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -9,8 +9,9 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { nanoid } from 'nanoid';
 import { cn } from '@/lib/utils';
+import { chat } from '@/ai/flows/chat';
 
-interface Message {
+export interface Message {
   id: string;
   text: string;
   role: 'user' | 'assistant';
@@ -21,26 +22,60 @@ export function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+   useEffect(() => {
+    if (isOpen && messages.length === 0) {
+      // Welcome message
+      const welcomeMessage: Message = {
+        id: nanoid(),
+        text: "Hi! I'm VasthraAI. How can I help you find the perfect outfit today?",
+        role: 'assistant',
+      };
+      setMessages([welcomeMessage]);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    // Scroll to the bottom when messages change
+    if (scrollAreaRef.current) {
+      scrollAreaRef.current.scrollTo({
+        top: scrollAreaRef.current.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
+  }, [messages]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
 
     const userMessage: Message = { id: nanoid(), text: input, role: 'user' };
-    setMessages((prev) => [...prev, userMessage]);
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
     setInput('');
     setIsLoading(true);
+    
+    try {
+        const assistantResponse = await chat(newMessages);
+        const assistantMessage: Message = {
+            id: nanoid(),
+            text: assistantResponse,
+            role: 'assistant',
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
+    } catch (error) {
+        console.error("Chatbot error:", error);
+        const errorMessage: Message = {
+            id: nanoid(),
+            text: "I'm sorry, I'm having some trouble connecting. Please try again later.",
+            role: 'assistant',
+        };
+        setMessages((prev) => [...prev, errorMessage]);
+    }
 
-    // Simulate AI response
-    setTimeout(() => {
-      const assistantMessage: Message = {
-        id: nanoid(),
-        text: "Thanks for your message! I'm still under development. Please check back later.",
-        role: 'assistant',
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
-      setIsLoading(false);
-    }, 1500);
+
+    setIsLoading(false);
   };
 
   return (
@@ -65,8 +100,8 @@ export function Chatbot() {
               </CardDescription>
             </CardHeader>
             <CardContent className="flex-1 p-0">
-              <ScrollArea className="h-full p-4">
-                <div className="space-y-4">
+              <ScrollArea className="h-full" ref={scrollAreaRef}>
+                 <div className="space-y-4 p-4">
                   {messages.map((message) => (
                     <div
                       key={message.id}
@@ -117,7 +152,7 @@ export function Chatbot() {
                       </div>
                     </div>
                   )}
-                </div>
+                 </div>
               </ScrollArea>
             </CardContent>
             <div className="p-4 border-t">
