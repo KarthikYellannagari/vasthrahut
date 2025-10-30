@@ -20,13 +20,13 @@ export function HeroSection() {
           />
           Your browser does not support the video tag.
         </video>
-        <div className="absolute inset-0 bg-gradient-to-tr from-stone-50/20 via-white/10 to-stone-200/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
       </div>
       <div className="relative z-10 text-center p-4">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-4 text-foreground drop-shadow-lg">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-4 text-white drop-shadow-lg">
           Style Redefined, For You
         </h1>
-        <p className="max-w-2xl mx-auto text-lg md:text-xl text-foreground/80 mb-8 drop-shadow-md">
+        <p className="max-w-2xl mx-auto text-lg md:text-xl text-white/90 mb-8 drop-shadow-md">
           Discover the latest trends and timeless classics for men, women, and kids. Quality apparel for every moment of your life.
         </p>
         <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-transform duration-200 hover:scale-105" style={{ willChange: "transform" }}>
