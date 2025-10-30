@@ -67,7 +67,7 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
     if (listening) {
       SpeechRecognition.stopListening();
     } else {
-      SpeechRecognition.startListening({ continuous: true });
+      SpeechRecognition.startListening({ continuous: false });
     }
   };
 
