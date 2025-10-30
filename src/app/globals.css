@@ -287,4 +287,18 @@
     animation: aurora-flow 15s ease infinite;
   }
 
+  /* Autoscroll animation for category cards */
+  @keyframes autoscroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-100% - 2rem)); /* Card width + gap */
+    }
+  }
+
+  .animate-autoscroll {
+    animation: autoscroll 40s linear infinite;
+  }
+
 }
