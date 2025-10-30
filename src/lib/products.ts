@@ -268,6 +268,21 @@ export const products: Product[] = [
     fabric: 'Linen',
     rating: 4.9,
   },
+  {
+    id: 'men-shirt-printed-white',
+    name: 'White Abstract Printed Shirt',
+    description: 'A stylish white shirt with a unique abstract print. Perfect for making a subtle statement.',
+    price: 1599,
+    images: [{ url: 'https://i.pinimg.com/736x/2a/f9/e0/2af9e0a5ab117d7b8cfdc4a78b26a947.jpg', hint: 'abstract printed shirt' }],
+    category: 'men',
+    subcategory: 'shirts',
+    tags: ['casual', 'printed', 'stylish'],
+    stock: 100,
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: ['White/Black'],
+    fabric: 'Cotton',
+    rating: 4.6,
+  },
 
   // --- WOMEN'S COLLECTION ---
   {
