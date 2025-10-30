@@ -17,6 +17,10 @@ export const products: Product[] = [
     colors: ['Light Blue'],
     fabric: 'Cotton',
     rating: 4.8,
+    reviews: [
+      { id: '1', author: 'Rohan', rating: 5, title: 'Perfect Fit!', comment: 'The slim fit is excellent and the cotton is very high quality. Great for office wear.', date: '2023-10-15' },
+      { id: '2', author: 'Vikram', rating: 4, title: 'Good Shirt', comment: 'Good quality shirt, though it needs ironing after wash. The color is exactly as shown.', date: '2023-10-12' },
+    ]
   },
   {
     id: 'men-shirt-checked-red',
@@ -32,6 +36,10 @@ export const products: Product[] = [
     colors: ['Red/Black'],
     fabric: 'Flannel',
     rating: 4.6,
+    reviews: [
+      { id: '1', author: 'Anil', rating: 5, title: 'Super Comfy!', comment: 'The flannel is so soft and comfortable. My new favorite weekend shirt.', date: '2023-09-20' },
+      { id: '2', author: 'Suresh', rating: 4, title: 'Looks Great', comment: 'Stylish shirt, perfect for outings. The color combination is very nice.', date: '2023-09-18' },
+    ]
   },
   {
     id: 'men-shirt-denim-lightwash',

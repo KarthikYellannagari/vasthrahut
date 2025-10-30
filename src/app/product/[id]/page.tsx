@@ -1,0 +1,328 @@
+
+'use client';
+
+import { useState } from 'react';
+import { notFound, useParams } from 'next/navigation';
+import Image from 'next/image';
+import { products } from '@/lib/products';
+import type { Product } from '@/lib/types';
+import { Button } from '@/components/ui/button';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+import { Star, Truck, ShieldCheck, Heart } from 'lucide-react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+import { useCart } from '@/context/cart-context';
+import { cn } from '@/lib/utils';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+
+function ProductReviews({ product }: { product: Product }) {
+  if (!product.reviews || product.reviews.length === 0) {
+    return (
+      <div className="py-8 text-center text-muted-foreground">
+        No reviews yet.
+      </div>
+    );
+  }
+
+  const averageRating =
+    product.reviews.reduce((acc, review) => acc + review.rating, 0) /
+    product.reviews.length;
+
+  return (
+    <div className="py-8">
+      <h2 className="text-2xl font-bold mb-4">
+        Reviews ({product.reviews.length})
+      </h2>
+      <div className="flex items-center gap-2 mb-6">
+        <div className="flex items-center">
+          {[...Array(5)].map((_, i) => (
+            <Star
+              key={i}
+              className={cn(
+                'h-5 w-5',
+                i < Math.floor(averageRating)
+                  ? 'text-yellow-400 fill-yellow-400'
+                  : 'text-gray-300'
+              )}
+            />
+          ))}
+        </div>
+        <span className="font-medium">
+          {averageRating.toFixed(1)} out of 5
+        </span>
+      </div>
+      <div className="space-y-6">
+        {product.reviews.map((review) => (
+          <div key={review.id} className="border-b pb-6">
+            <div className="flex items-center mb-2">
+              <div className="flex items-center">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={cn(
+                      'h-4 w-4',
+                      i < review.rating
+                        ? 'text-yellow-400 fill-yellow-400'
+                        : 'text-gray-300'
+                    )}
+                  />
+                ))}
+              </div>
+              <h3 className="ml-2 font-semibold">{review.title}</h3>
+            </div>
+            <p className="text-muted-foreground text-sm mb-2">
+              By {review.author} on {new Date(review.date).toLocaleDateString()}
+            </p>
+            <p className="text-sm">{review.comment}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function ProductDetailPage() {
+  const params = useParams();
+  const productId = params.id as string;
+  const product = products.find((p) => p.id === productId);
+
+  const [selectedSize, setSelectedSize] = useState<string | undefined>(
+    product?.sizes[0]
+  );
+  const [selectedColor, setSelectedColor] = useState<string | undefined>(
+    product?.colors[0]
+  );
+  const [mainImage, setMainImage] = useState(product?.images[0]?.url);
+
+  const { addToCart } = useCart();
+
+  if (!product) {
+    notFound();
+  }
+
+  const handleAddToCart = () => {
+    if (product && selectedSize && selectedColor) {
+      addToCart(product, selectedSize, selectedColor);
+    }
+  };
+
+  const categoryName =
+    product.category.charAt(0).toUpperCase() + product.category.slice(1);
+
+  return (
+    <div className="container py-8 md:py-12">
+      <Breadcrumb className="mb-8">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/shop/${product.category}`}>
+              {categoryName}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{product.name}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 gap-4">
+          <div className="aspect-[3/4] w-full overflow-hidden rounded-2xl shadow-lg">
+            <Image
+              src={mainImage || product.images[0].url}
+              alt={product.name}
+              width={1200}
+              height={1600}
+              className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+          <div className="grid grid-cols-4 gap-4">
+            {product.images.map((image, index) => (
+              <button
+                key={index}
+                className={cn(
+                  'aspect-square w-full overflow-hidden rounded-lg border-2',
+                  mainImage === image.url
+                    ? 'border-primary'
+                    : 'border-transparent'
+                )}
+                onClick={() => setMainImage(image.url)}
+              >
+                <Image
+                  src={image.url}
+                  alt={`${product.name} thumbnail ${index + 1}`}
+                  width={200}
+                  height={200}
+                  className="w-full h-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
+            {product.name}
+          </h1>
+          <div className="flex items-center gap-2 mt-2">
+            <div className="flex items-center">
+              {[...Array(5)].map((_, i) => (
+                <Star
+                  key={i}
+                  className={cn(
+                    'h-4 w-4',
+                    i < Math.floor(product.rating)
+                      ? 'text-yellow-400 fill-yellow-400'
+                      : 'text-gray-300'
+                  )}
+                />
+              ))}
+            </div>
+            <span className="text-sm text-muted-foreground">
+              ({product.rating.toFixed(1)} from {product.reviews?.length || 0}{' '}
+              reviews)
+            </span>
+          </div>
+
+          <p className="text-3xl font-bold my-4">${product.price.toFixed(2)}</p>
+
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-sm font-semibold mb-2">Select Color</h3>
+              <RadioGroup
+                value={selectedColor}
+                onValueChange={setSelectedColor}
+                className="flex gap-2"
+              >
+                {product.colors.map((color) => (
+                  <RadioGroupItem
+                    key={color}
+                    value={color}
+                    id={`color-${color}`}
+                    className="sr-only"
+                  />
+                ))}
+                {product.colors.map((color) => (
+                  <Label
+                    key={color}
+                    htmlFor={`color-${color}`}
+                    className={cn(
+                      'cursor-pointer rounded-full h-8 w-8 border-2 flex items-center justify-center',
+                      selectedColor === color
+                        ? 'border-primary'
+                        : 'border-muted'
+                    )}
+                    style={{ backgroundColor: color.split('/')[0].toLowerCase() }}
+                  />
+                ))}
+              </RadioGroup>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold mb-2">Select Size</h3>
+              <RadioGroup
+                value={selectedSize}
+                onValueChange={setSelectedSize}
+                className="flex flex-wrap gap-2"
+              >
+                {product.sizes.map((size) => (
+                  <div key={size}>
+                    <RadioGroupItem
+                      value={size}
+                      id={`size-${size}`}
+                      className="sr-only"
+                    />
+                    <Label
+                      htmlFor={`size-${size}`}
+                      className={cn(
+                        'flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium cursor-pointer',
+                        selectedSize === size
+                          ? 'bg-primary text-primary-foreground border-primary'
+                          : 'hover:bg-accent'
+                      )}
+                    >
+                      {size}
+                    </Label>
+                  </div>
+                ))}
+              </RadioGroup>
+            </div>
+          </div>
+
+          <div className="flex gap-2 mt-8">
+            <Button
+              size="lg"
+              className="flex-1"
+              onClick={handleAddToCart}
+              disabled={!selectedSize || !selectedColor}
+            >
+              Add to Cart
+            </Button>
+            <Button variant="outline" size="icon">
+              <Heart className="h-4 w-4" />
+            </Button>
+          </div>
+
+          <div className="mt-8 space-y-4 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <Truck className="h-4 w-4" />
+              <span>Free shipping on orders over $50</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4" />
+              <span>30-day return policy</span>
+            </div>
+          </div>
+
+          <div className="mt-8">
+            <Accordion type="single" collapsible defaultValue="description">
+              <AccordionItem value="description">
+                <AccordionTrigger>Description</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-muted-foreground">
+                    {product.description}
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="details">
+                <AccordionTrigger>Product Details</AccordionTrigger>
+                <AccordionContent>
+                  <ul className="list-disc pl-5 text-muted-foreground space-y-1">
+                    <li>
+                      <strong>Fabric:</strong> {product.fabric}
+                    </li>
+                    <li>
+                      <strong>Category:</strong> {categoryName}
+                    </li>
+                    <li>
+                      <strong>Tags:</strong> {product.tags.join(', ')}
+                    </li>
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+        </div>
+      </div>
+      <div className="mt-12">
+        <ProductReviews product={product} />
+      </div>
+    </div>
+  );
+}

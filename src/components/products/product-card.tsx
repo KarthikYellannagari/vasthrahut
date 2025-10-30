@@ -46,7 +46,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 variant="default"
                 size="icon"
                 onClick={handleAddToCart}
-                className="rounded-full h-9 w-9 bg-primary/80 text-primary-foreground backdrop-blur-sm opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 hover:bg-primary"
+                className="rounded-full h-8 w-8 bg-primary/80 text-primary-foreground backdrop-blur-sm opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 hover:bg-primary"
                 aria-label="Add to cart"
               >
                 <ShoppingCart className="h-4 w-4" />

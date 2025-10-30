@@ -37,6 +37,15 @@
  *  - createdAt: timestamp
  */
 
+export interface Review {
+  id: string;
+  author: string;
+  rating: number;
+  title: string;
+  comment: string;
+  date: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -51,6 +60,7 @@ export interface Product {
   colors: string[];
   fabric: string;
   rating: number;
+  reviews?: Review[];
 }
 
 export interface CartItem {
