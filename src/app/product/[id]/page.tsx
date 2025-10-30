@@ -51,7 +51,7 @@ function ProductReviews({ product }: { product: Product }) {
             <Star
               key={i}
               className={cn(
-                'h-5 w-5',
+                'h-4 w-4',
                 i < Math.floor(averageRating)
                   ? 'text-yellow-400 fill-yellow-400'
                   : 'text-gray-300'
@@ -106,6 +106,8 @@ export default function ProductDetailPage() {
   );
   const [mainImage, setMainImage] = useState(product?.images[0]?.url);
   const [isInWishlist, setIsInWishlist] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
+
 
   const { addToCart } = useCart();
 
@@ -120,6 +122,10 @@ export default function ProductDetailPage() {
   };
 
   const handleToggleWishlist = () => {
+    if (!isInWishlist) {
+      setIsAnimating(true);
+      setTimeout(() => setIsAnimating(false), 600); // Duration of the animation
+    }
     setIsInWishlist(!isInWishlist);
   };
 
@@ -279,9 +285,14 @@ export default function ProductDetailPage() {
             >
               Add to Cart
             </Button>
-            <Button variant="outline" size="icon" onClick={handleToggleWishlist}>
-              <Heart className={cn("h-4 w-4", isInWishlist && "fill-destructive text-destructive")} />
-            </Button>
+            <div className="relative">
+              <Button variant="outline" size="icon" onClick={handleToggleWishlist}>
+                <Heart className={cn("h-4 w-4", isInWishlist && "fill-destructive text-destructive")} />
+              </Button>
+              {isAnimating && (
+                <Heart className="h-4 w-4 text-destructive fill-destructive absolute top-0 left-0 animate-fly-away" />
+              )}
+            </div>
           </div>
 
           <div className="mt-8 space-y-4 text-sm text-muted-foreground">
