@@ -1,5 +1,6 @@
 import Footer from "@/components/layout/footer";
 import Header from "@/components/layout/header";
+import { notFound } from "next/navigation";
 
 export default function FullWidthLayout({
   children,
