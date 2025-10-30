@@ -18,12 +18,31 @@ const ChatOutputSchema = z.string();
 const chatPrompt = ai.definePrompt(
     {
       name: 'chatPrompt',
-      model: 'googleai/gemini-2.5-flash',
       input: {
         schema: ChatInputSchema,
       },
       output: {
         schema: ChatOutputSchema,
+      },
+      config: {
+        safetySettings: [
+          {
+            category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+            threshold: 'BLOCK_ONLY_HIGH',
+          },
+          {
+            category: 'HARM_CATEGORY_HATE_SPEECH',
+            threshold: 'BLOCK_ONLY_HIGH',
+          },
+          {
+            category: 'HARM_CATEGORY_HARASSMENT',
+            threshold: 'BLOCK_ONLY_HIGH',
+          },
+          {
+            category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+            threshold: 'BLOCK_ONLY_HIGH',
+          },
+        ]
       },
       prompt: `You are VasthraAI, a friendly and expert fashion assistant for Vasthrahut, an online clothing store. Your goal is to provide helpful, concise, and encouraging advice to users.
 
