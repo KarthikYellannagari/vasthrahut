@@ -209,11 +209,12 @@
     position: relative;
     width: 18px;
     height: 18px;
-    transform: rotate(45deg);
+    transform-style: preserve-3d;
     transition: transform 0.6s var(--ease-in-out-circ);
   }
+  
   .theme-toggle .sun-moon.is-dark {
-    transform: rotate(180deg);
+    transform: rotateY(180deg);
   }
 
   .theme-toggle .sun,
@@ -225,34 +226,33 @@
     background-color: hsl(var(--foreground));
     border-radius: 50%;
     transition: transform 0.6s var(--ease-in-out-circ), opacity 0.6s var(--ease-in-out-circ);
+    backface-visibility: hidden;
   }
 
   .theme-toggle .sun {
-    transform: scale(1);
+    transform: rotateY(0deg);
     opacity: 1;
   }
   .theme-toggle .sun-moon.is-dark .sun {
-    transform: scale(0.5);
     opacity: 0;
   }
 
   .theme-toggle .moon {
-    transform: scale(0.5);
+    transform: rotateY(180deg);
     opacity: 0;
     background-color: hsl(var(--foreground));
   }
   .theme-toggle .sun-moon.is-dark .moon {
-    transform: scale(1);
     opacity: 1;
   }
-
+  
   .theme-toggle .moon .crater {
     position: absolute;
     border-radius: 50%;
     background-color: hsl(var(--background));
     transition: transform 0.6s var(--ease-in-out-circ);
-    transform: scale(0);
   }
+
   .theme-toggle .sun-moon.is-dark .moon .crater {
     transform: scale(1);
   }
