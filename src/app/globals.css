@@ -78,7 +78,7 @@
     background-size: cover;
     background-attachment: fixed;
     background-position: center;
-    transition: background-color 0.3s ease-in-out;
+    transition: background-color 0.5s ease-in-out;
   }
   .dark body {
     background-color: hsl(var(--background));
@@ -198,4 +198,130 @@
   .animate-text-glow {
     animation: text-glow 4s ease-in-out infinite;
   }
+  
+  /* === Theme Toggle Animation === */
+  .theme-toggle {
+    overflow: hidden;
+    --ease-in-out-circ: cubic-bezier(0.83, 0, 0.17, 1);
+  }
+
+  .theme-toggle .sun-moon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    transform: rotate(45deg);
+    transition: transform 0.6s var(--ease-in-out-circ);
+  }
+  .theme-toggle .sun-moon.is-dark {
+    transform: rotate(180deg);
+  }
+
+  .theme-toggle .sun,
+  .theme-toggle .moon {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: hsl(var(--foreground));
+    border-radius: 50%;
+    transition: transform 0.6s var(--ease-in-out-circ), opacity 0.6s var(--ease-in-out-circ);
+  }
+
+  .theme-toggle .sun {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .theme-toggle .sun-moon.is-dark .sun {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  .theme-toggle .moon {
+    transform: scale(0.5);
+    opacity: 0;
+    background-color: hsl(var(--foreground));
+  }
+  .theme-toggle .sun-moon.is-dark .moon {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .theme-toggle .moon .crater {
+    position: absolute;
+    border-radius: 50%;
+    background-color: hsl(var(--background));
+    transition: transform 0.6s var(--ease-in-out-circ);
+    transform: scale(0);
+  }
+  .theme-toggle .sun-moon.is-dark .moon .crater {
+    transform: scale(1);
+  }
+  .theme-toggle .moon .crater:nth-child(1) {
+    top: 5px;
+    left: 2px;
+    width: 3px;
+    height: 3px;
+  }
+  .theme-toggle .moon .crater:nth-child(2) {
+    top: 2px;
+    left: 9px;
+    width: 5px;
+    height: 5px;
+  }
+  
+  .theme-toggle .stars {
+    position: absolute;
+    inset: -100%;
+    transform: translateY(100%);
+    transition: transform 0.8s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  .theme-toggle .sun-moon.is-dark ~ .stars {
+    transform: translateY(0);
+  }
+
+  .theme-toggle .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background-color: white;
+    border-radius: 50%;
+    animation: twinkle 1.5s infinite;
+  }
+  .theme-toggle .star:nth-child(1) {
+    top: 25%;
+    left: 55%;
+    animation-delay: 0.1s;
+  }
+  .theme-toggle .star:nth-child(2) {
+    top: 40%;
+    left: 40%;
+    animation-delay: 0.3s;
+  }
+  .theme-toggle .star:nth-child(3) {
+    top: 60%;
+    left: 65%;
+    animation-delay: 0.6s;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  .theme-toggle .cloud-part {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #f0f8ff; /* AliceBlue */
+    border-radius: 50%;
+    transform: translateY(100%);
+    transition: transform 0.6s var(--ease-in-out-circ);
+    z-index: -1;
+  }
+  .theme-toggle .sun-moon.is-dark ~ .cloud-part {
+    transform: translateY(18%);
+    background: #4682b4; /* SteelBlue */
+  }
+
 }
