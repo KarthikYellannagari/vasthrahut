@@ -1,11 +1,24 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function HeroSection() {
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-1');
   return (
     <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-white overflow-hidden">
-      <div className="absolute inset-0 z-0 bg-background/30" />
+      {heroImage && (
+        <Image
+          src={heroImage.imageUrl}
+          alt={heroImage.description}
+          fill
+          className="object-cover object-center"
+          priority
+          data-ai-hint={heroImage.imageHint}
+        />
+      )}
+      <div className="absolute inset-0 z-0 bg-black/50" />
       <div className="relative z-10 text-center p-4">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-4 text-white drop-shadow-lg">
           Style Redefined, For You
