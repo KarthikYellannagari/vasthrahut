@@ -201,127 +201,45 @@
   
   /* === Theme Toggle Animation === */
   .theme-toggle {
-    overflow: hidden;
     --ease-in-out-circ: cubic-bezier(0.83, 0, 0.17, 1);
   }
 
-  .theme-toggle .sun-moon {
-    position: relative;
+  .sun-moon {
     width: 18px;
     height: 18px;
     transform-style: preserve-3d;
     transition: transform 0.6s var(--ease-in-out-circ);
   }
   
-  .theme-toggle .sun-moon.is-dark {
+  .sun-moon.is-dark {
     transform: rotateY(180deg);
   }
 
-  .theme-toggle .sun,
-  .theme-toggle .moon {
+  .sun,
+  .moon {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     background-color: hsl(var(--foreground));
     border-radius: 50%;
-    transition: transform 0.6s var(--ease-in-out-circ), opacity 0.6s var(--ease-in-out-circ);
     backface-visibility: hidden;
   }
 
-  .theme-toggle .sun {
+  .sun {
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>');
     transform: rotateY(0deg);
-    opacity: 1;
-  }
-  .theme-toggle .sun-moon.is-dark .sun {
-    opacity: 0;
   }
 
-  .theme-toggle .moon {
+  .moon {
     transform: rotateY(180deg);
-    opacity: 0;
-    background-color: hsl(var(--foreground));
-  }
-  .theme-toggle .sun-moon.is-dark .moon {
-    opacity: 1;
-  }
-  
-  .theme-toggle .moon .crater {
-    position: absolute;
-    border-radius: 50%;
-    background-color: hsl(var(--background));
-    transition: transform 0.6s var(--ease-in-out-circ);
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>');
   }
 
-  .theme-toggle .sun-moon.is-dark .moon .crater {
-    transform: scale(1);
-  }
-  .theme-toggle .moon .crater:nth-child(1) {
-    top: 5px;
-    left: 2px;
-    width: 3px;
-    height: 3px;
-  }
-  .theme-toggle .moon .crater:nth-child(2) {
-    top: 2px;
-    left: 9px;
-    width: 5px;
-    height: 5px;
-  }
-  
-  .theme-toggle .stars {
-    position: absolute;
-    inset: -100%;
-    transform: translateY(100%);
-    transition: transform 0.8s cubic-bezier(0.45, 0, 0.55, 1);
-  }
-  .theme-toggle .sun-moon.is-dark ~ .stars {
-    transform: translateY(0);
-  }
-
-  .theme-toggle .star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background-color: white;
-    border-radius: 50%;
-    animation: twinkle 1.5s infinite;
-  }
-  .theme-toggle .star:nth-child(1) {
-    top: 25%;
-    left: 55%;
-    animation-delay: 0.1s;
-  }
-  .theme-toggle .star:nth-child(2) {
-    top: 40%;
-    left: 40%;
-    animation-delay: 0.3s;
-  }
-  .theme-toggle .star:nth-child(3) {
-    top: 60%;
-    left: 65%;
-    animation-delay: 0.6s;
-  }
-
-  @keyframes twinkle {
-    0%, 100% { opacity: 0; transform: scale(0.8); }
-    50% { opacity: 1; transform: scale(1); }
-  }
-
-  .theme-toggle .cloud-part {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background: #f0f8ff; /* AliceBlue */
-    border-radius: 50%;
-    transform: translateY(100%);
-    transition: transform 0.6s var(--ease-in-out-circ);
-    z-index: -1;
-  }
-  .theme-toggle .sun-moon.is-dark ~ .cloud-part {
-    transform: translateY(18%);
-    background: #4682b4; /* SteelBlue */
-  }
-
+  /* These were part of the previous complex animation, they are no longer needed for the new animation */
+  .theme-toggle .moon .crater { display: none; }
+  .theme-toggle .stars { display: none; }
+  .theme-toggle .cloud-part { display: none; }
 }

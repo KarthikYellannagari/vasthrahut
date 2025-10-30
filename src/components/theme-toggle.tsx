@@ -37,19 +37,13 @@ export function ThemeToggle() {
         "hover:bg-accent hover:text-accent-foreground"
       )}
     >
-      <div className={cn("sun-moon", { "is-dark": isDark })}>
+      <div className={cn("sun-moon", isDark && "is-dark")}>
         <div className="sun"></div>
         <div className="moon">
           <div className="crater"></div>
           <div className="crater"></div>
         </div>
       </div>
-      <div className="stars">
-        <div className="star"></div>
-        <div className="star"></div>
-        <div className="star"></div>
-      </div>
-      <div className="cloud-part"></div>
     </button>
   );
 }
