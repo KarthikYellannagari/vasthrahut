@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { products } from '@/lib/products';
 import type { Product } from '@/lib/types';
 import { Input } from '@/components/ui/input';
-import { DialogContent } from '@/components/ui/dialog';
+import { DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Search } from 'lucide-react';
 import { ScrollArea } from './ui/scroll-area';
 
@@ -36,6 +36,12 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
 
   return (
     <DialogContent className="p-0 sm:max-w-2xl">
+      <DialogHeader className="sr-only">
+        <DialogTitle>Search Products</DialogTitle>
+        <DialogDescription>
+          Search for products, brands, and more. Results will appear as you type.
+        </DialogDescription>
+      </DialogHeader>
       <div className="flex items-center px-4 border-b">
         <Search className="h-5 w-5 text-muted-foreground"/>
         <Input
