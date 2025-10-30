@@ -13,7 +13,7 @@ import {
 import { notFound, useParams } from 'next/navigation';
 import { products } from '@/lib/products';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useEffect, useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import { Product } from '@/lib/types';
 
@@ -35,24 +35,16 @@ export default function CategoryPage() {
   const params = useParams();
   const category = params.category as string;
   const validCategories = ['men', 'women', 'kids', 'featured', 'all'];
-  
-  const [isLoading, setIsLoading] = useState(true);
-  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
 
-  useEffect(() => {
-    setIsLoading(true);
-    let prods: Product[];
+  const filteredProducts = useMemo(() => {
     if (category === 'all') {
-      prods = products;
-    } else {
-      prods = products.filter((p) => p.category === category);
+      return products;
     }
-    setFilteredProducts(prods);
-    setIsLoading(false);
+    return products.filter((p) => p.category === category);
   }, [category]);
 
 
-  if (!validCategories.includes(category) && !isLoading) {
+  if (!validCategories.includes(category)) {
     notFound();
   }
 
@@ -85,23 +77,19 @@ export default function CategoryPage() {
 
       {/* TODO: Add filtering and sorting UI here */}
       
-      {isLoading ? <ProductGridSkeleton /> : (
-        <>
-            {filteredProducts && filteredProducts.length > 0 ? (
-                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-                    {filteredProducts.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                    ))}
-                </div>
-            ) : (
-                <div className="text-center py-16">
-                    <h2 className="text-2xl font-semibold">No Products Found</h2>
-                    <p className="text-muted-foreground mt-2">
-                        There are currently no products in the {categoryName} collection.
-                    </p>
-                </div>
-            )}
-        </>
+      {filteredProducts.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            {filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+            ))}
+        </div>
+      ) : (
+        <div className="text-center py-16">
+            <h2 className="text-2xl font-semibold">No Products Found</h2>
+            <p className="text-muted-foreground mt-2">
+                There are currently no products in the {categoryName} collection.
+            </p>
+        </div>
       )}
     </div>
   );
