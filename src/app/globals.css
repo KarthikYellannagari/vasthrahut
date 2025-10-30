@@ -167,4 +167,20 @@
   .animate-glow {
     animation: glow 4s ease-in-out infinite;
   }
+  
+  @keyframes pan-image {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .story-mode-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1528224342443-492516a75073?q=80&w=1920');
+    background-size: 150% 150%;
+    animation: pan-image 40s linear infinite;
+  }
+
+  .dark .story-mode-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1528224342443-492516a75073?q=80&w=1920');
+  }
 }
