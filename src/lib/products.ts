@@ -1,3 +1,4 @@
+
 import type { Product } from './types';
 
 // NOTE: This is a temporary data file to showcase new products.
