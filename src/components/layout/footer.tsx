@@ -24,9 +24,9 @@ const footerLinks = [
         { label: "Careers", href: "#" },
     ]},
     { title: "Support", links: [
-        { label: "FAQs", href: "#" },
-        { label: "Shipping & Returns", href: "#" },
-        { label: "Privacy Policy", href: "#" },
+        { label: "FAQs", href: "/faq" },
+        { label: "Shipping & Returns", href: "/shipping-and-returns" },
+        { label: "Privacy Policy", href: "/privacy-policy" },
     ]}
 ];
 

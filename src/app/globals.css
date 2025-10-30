@@ -296,6 +296,28 @@
     background-size: 200% 200%, auto;
     animation: cosmic-flow 30s ease infinite;
   }
-}
 
-    
+  /* Flowing Fabric Background */
+  @keyframes fabric-wave {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .fabric-bg {
+    background: linear-gradient(120deg, #ffeadb, #fff8f0, #ffd79e, #ffeadb);
+    background-size: 300% 300%;
+    animation: fabric-wave 20s ease-in-out infinite;
+  }
+  .dark .fabric-bg {
+    background: linear-gradient(120deg, #2c1a0e, #3a2b20, #4c3d2f, #2c1a0e);
+    background-size: 300% 300%;
+    animation: fabric-wave 20s ease-in-out infinite;
+  }
+}
