@@ -53,7 +53,7 @@ export default function CategoryPage() {
   const isMenCategory = category === 'men';
 
   return (
-    <div className={cn("container py-8", isMenCategory && "bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-blue-900/50 dark:via-purple-900/50 dark:to-pink-900/50 rounded-3xl my-4")}>
+    <div className={cn("container py-8", isMenCategory && "bg-gradient-to-br from-black via-blue-900/50 to-black dark:from-black dark:via-blue-950/70 dark:to-black rounded-3xl my-4")}>
       <Breadcrumb className="mb-8">
         <BreadcrumbList>
           <BreadcrumbItem>
