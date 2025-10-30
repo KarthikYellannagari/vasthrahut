@@ -8,13 +8,14 @@ import {z} from 'genkit';
 import {products} from '@/lib/products';
 import {Message} from '@/components/chatbot/chatbot';
 
-export async function chat(messages: Message[]): Promise<string> {
-  const ChatInputSchema = z.object({
-    messages: z.array(z.custom<Message>()),
-  });
+const ChatInputSchema = z.object({
+  history: z.array(z.any()),
+  productCatalog: z.string(),
+});
 
-  const ChatOutputSchema = z.string();
-  
+const ChatOutputSchema = z.string();
+
+export async function chat(messages: Message[]): Promise<string> {
   // We only want to send the last 10 messages to keep the prompt concise.
   const history = messages.slice(-10);
 
@@ -32,11 +33,9 @@ export async function chat(messages: Message[]): Promise<string> {
   const prompt = ai.definePrompt(
     {
       name: 'chatPrompt',
+      model: 'googleai/gemini-2.5-flash',
       input: {
-        schema: z.object({
-          history: z.array(z.any()),
-          productCatalog: z.string(),
-        }),
+        schema: ChatInputSchema,
       },
       output: {
         schema: ChatOutputSchema,
