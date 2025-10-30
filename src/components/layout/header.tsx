@@ -17,6 +17,13 @@ import { Logo } from "../logo";
 import { ThemeToggle } from "../theme-toggle";
 import { useCart } from "@/context/cart-context";
 import { Badge } from "../ui/badge";
+import { SearchDialog } from "../search-dialog";
+import { useState } from "react";
+import {
+  Dialog,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
 
 const navLinks = [
   { href: "/shop/men", label: "Men" },
@@ -28,6 +35,7 @@ const navLinks = [
 
 export default function Header() {
   const { cartCount } = useCart();
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 glassmorphism">
@@ -81,23 +89,29 @@ export default function Header() {
             </div>
 
             <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" aria-label="Search">
-                <Search className="h-5 w-5" />
-            </Button>
-            <ThemeToggle />
-            <Button variant="ghost" size="icon" asChild aria-label="User Account">
-                <Link href="/login">
-                    <User className="h-5 w-5" />
-                </Link>
-            </Button>
-            <Button variant="ghost" size="icon" className="relative" asChild aria-label="Shopping Cart">
-                <Link href="/cart">
-                    <ShoppingCart className="h-5 w-5" />
-                    {cartCount > 0 && (
-                        <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 justify-center p-0 text-xs">{cartCount}</Badge>
-                    )}
-                </Link>
-            </Button>
+              <Dialog open={isSearchOpen} onOpenChange={setIsSearchOpen}>
+                <DialogTrigger asChild>
+                  <Button variant="ghost" size="icon" aria-label="Search">
+                      <Search className="h-5 w-5" />
+                  </Button>
+                </DialogTrigger>
+                <SearchDialog onSelectResult={() => setIsSearchOpen(false)} />
+              </Dialog>
+
+              <ThemeToggle />
+              <Button variant="ghost" size="icon" asChild aria-label="User Account">
+                  <Link href="/login">
+                      <User className="h-5 w-5" />
+                  </Link>
+              </Button>
+              <Button variant="ghost" size="icon" className="relative" asChild aria-label="Shopping Cart">
+                  <Link href="/cart">
+                      <ShoppingCart className="h-5 w-5" />
+                      {cartCount > 0 && (
+                          <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 justify-center p-0 text-xs">{cartCount}</Badge>
+                      )}
+                  </Link>
+              </Button>
             </div>
         </div>
       </div>

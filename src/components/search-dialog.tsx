@@ -1,0 +1,94 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { products } from '@/lib/products';
+import type { Product } from '@/lib/types';
+import { Input } from '@/components/ui/input';
+import { DialogContent } from '@/components/ui/dialog';
+import { Search } from 'lucide-react';
+import { ScrollArea } from './ui/scroll-area';
+
+interface SearchDialogProps {
+  onSelectResult: () => void;
+}
+
+export function SearchDialog({ onSelectResult }: SearchDialogProps) {
+  const [query, setQuery] = useState('');
+  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    if (query.length > 1) {
+      const lowerCaseQuery = query.toLowerCase();
+      const results = products.filter(
+        (product) =>
+          product.name.toLowerCase().includes(lowerCaseQuery) ||
+          product.description.toLowerCase().includes(lowerCaseQuery) ||
+          product.category.toLowerCase().includes(lowerCaseQuery) ||
+          product.tags.some(tag => tag.toLowerCase().includes(lowerCaseQuery))
+      );
+      setFilteredProducts(results);
+    } else {
+      setFilteredProducts([]);
+    }
+  }, [query]);
+
+  return (
+    <DialogContent className="p-0 sm:max-w-2xl">
+      <div className="flex items-center px-4 border-b">
+        <Search className="h-5 w-5 text-muted-foreground"/>
+        <Input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search for products, brands, and more..."
+          className="w-full border-0 focus-visible:ring-0 focus-visible:ring-offset-0 h-12 text-base"
+        />
+      </div>
+      
+      {query.length > 0 && (
+        <ScrollArea className="max-h-[60vh]">
+            <div className='p-4'>
+                {filteredProducts.length > 0 ? (
+                <div className="grid gap-4">
+                    <h3 className="text-sm font-semibold text-muted-foreground px-2">
+                        {`Showing ${filteredProducts.length} results for "${query}"`}
+                    </h3>
+                    {filteredProducts.map((product) => (
+                    <Link
+                        key={product.id}
+                        href={`/product/${product.id}`}
+                        className="flex items-center gap-4 p-2 rounded-lg hover:bg-accent"
+                        onClick={onSelectResult}
+                    >
+                        <Image
+                        src={product.images[0].url}
+                        alt={product.name}
+                        width={60}
+                        height={80}
+                        className="aspect-[3/4] rounded-md object-cover"
+                        />
+                        <div className="flex-1">
+                        <p className="font-semibold">{product.name}</p>
+                        <p className="text-sm text-muted-foreground">${product.price.toFixed(2)}</p>
+                        </div>
+                    </Link>
+                    ))}
+                </div>
+                ) : (
+                <div className="text-center py-12">
+                    <p className="text-muted-foreground">No products found for &quot;{query}&quot;.</p>
+                </div>
+                )}
+            </div>
+        </ScrollArea>
+      )}
+
+      {query.length === 0 && (
+        <div className="text-center py-12">
+             <p className="text-muted-foreground">Start typing to search for products.</p>
+        </div>
+      )}
+    </DialogContent>
+  );
+}
