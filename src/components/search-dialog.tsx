@@ -8,13 +8,13 @@ import Image from 'next/image';
 import { products } from '@/lib/products';
 import type { Product } from '@/lib/types';
 import { Input } from '@/components/ui/input';
-import { DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Search, Loader2, Mic, MicOff } from 'lucide-react';
 import { ScrollArea } from './ui/scroll-area';
 import { searchProducts } from '@/ai/flows/search';
 import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 import { Button } from './ui/button';
 import { cn } from '@/lib/utils';
+import { Card } from './ui/card';
 
 interface SearchDialogProps {
   onSelectResult: () => void;
@@ -24,6 +24,7 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
   const [query, setQuery] = useState('');
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [isPending, startTransition] = useTransition();
+  const [isFocused, setIsFocused] = useState(false);
 
   const {
     transcript,
@@ -52,7 +53,6 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
         }
     };
     
-    // Debounce search
     const handler = setTimeout(() => {
         performSearch();
     }, 300);
@@ -62,7 +62,6 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
     };
 }, [query]);
 
-
   const handleListen = () => {
     if (listening) {
       SpeechRecognition.stopListening();
@@ -71,74 +70,79 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
     }
   };
 
+  const showResults = isFocused && query.length > 0;
+
   return (
-    <DialogContent className="p-0 sm:max-w-2xl">
-      <DialogHeader className="sr-only">
-        <DialogTitle>Search Products</DialogTitle>
-        <DialogDescription>
-          Search for products, brands, and more. Results will appear as you type.
-        </DialogDescription>
-      </DialogHeader>
-      <div className="flex items-center px-4 border-b">
-        <Search className="h-4 w-4 text-muted-foreground"/>
-        <Input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="e.g., 'a dress for a summer party'"
-          className="w-full border-0 focus-visible:ring-0 focus-visible:ring-offset-0 h-12 text-base"
-        />
-        {browserSupportsSpeechRecognition && (
-          <Button variant="ghost" size="icon" onClick={handleListen} className={cn(listening && "text-destructive")}>
-            {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-          </Button>
-        )}
-        {isPending && <Loader2 className="h-4 w-4 text-muted-foreground animate-spin" />}
-      </div>
+    <div className="relative w-full max-w-md mx-auto">
+        <div className="relative flex items-center search-bar-gradient-bg rounded-full shadow-md">
+            <Search className="absolute left-4 h-5 w-5 text-muted-foreground pointer-events-none"/>
+            <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setTimeout(() => setIsFocused(false), 150)}
+            placeholder="Describe what you’re looking for…"
+            className="w-full border-0 focus-visible:ring-0 focus-visible:ring-offset-0 h-11 text-base bg-transparent rounded-full pl-12 pr-12 search-bar-glow"
+            />
+            {isPending ? (
+                <Loader2 className="absolute right-12 h-4 w-4 text-muted-foreground animate-spin" />
+            ) : (
+                browserSupportsSpeechRecognition && (
+                <Button variant="ghost" size="icon" onClick={handleListen} className={cn("absolute right-3 h-8 w-8 rounded-full", listening && "text-destructive")}>
+                    {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                </Button>
+                )
+            )}
+        </div>
       
-      {query.length > 0 && (
-        <ScrollArea className="max-h-[60vh]">
-            <div className='p-4'>
-                {filteredProducts.length > 0 ? (
-                <div className="grid gap-4">
-                    <h3 className="text-sm font-semibold text-muted-foreground px-2">
-                        {`Showing ${filteredProducts.length} results for "${query}"`}
-                    </h3>
-                    {filteredProducts.map((product) => (
-                    <Link
-                        key={product.id}
-                        href={`/product/${product.id}`}
-                        className="flex items-center gap-4 p-2 rounded-lg hover:bg-accent"
-                        onClick={onSelectResult}
-                    >
-                        <Image
-                        src={product.images[0].url}
-                        alt={product.name}
-                        width={60}
-                        height={80}
-                        className="aspect-[3/4] rounded-md object-cover"
-                        />
-                        <div className="flex-1">
-                        <p className="font-semibold">{product.name}</p>
-                        <p className="text-sm text-muted-foreground">${product.price.toFixed(2)}</p>
-                        </div>
-                    </Link>
-                    ))}
+      {showResults && (
+        <Card className="absolute top-full mt-2 w-full z-50 shadow-2xl">
+            <ScrollArea className="max-h-[60vh]">
+                <div className='p-2'>
+                    {filteredProducts.length > 0 ? (
+                    <div className="grid gap-1">
+                        <h3 className="text-sm font-semibold text-muted-foreground px-2 py-1">
+                            {`Showing ${filteredProducts.length} results for "${query}"`}
+                        </h3>
+                        {filteredProducts.map((product) => (
+                        <Link
+                            key={product.id}
+                            href={`/product/${product.id}`}
+                            className="flex items-center gap-4 p-2 rounded-lg hover:bg-accent"
+                            onClick={onSelectResult}
+                        >
+                            <Image
+                            src={product.images[0].url}
+                            alt={product.name}
+                            width={60}
+                            height={80}
+                            className="aspect-[3/4] rounded-md object-cover"
+                            />
+                            <div className="flex-1">
+                            <p className="font-semibold">{product.name}</p>
+                            <p className="text-sm text-muted-foreground">${product.price.toFixed(2)}</p>
+                            </div>
+                        </Link>
+                        ))}
+                    </div>
+                    ) : (
+                    !isPending && query.length > 2 &&
+                    <div className="text-center py-8">
+                        <p className="text-muted-foreground">No products found for &quot;{query}&quot;.</p>
+                    </div>
+                    )}
                 </div>
-                ) : (
-                !isPending && query.length > 2 &&
-                <div className="text-center py-12">
-                    <p className="text-muted-foreground">No products found for &quot;{query}&quot;.</p>
-                </div>
-                )}
-            </div>
-        </ScrollArea>
+            </ScrollArea>
+        </Card>
       )}
 
-      {query.length === 0 && (
-        <div className="text-center py-12">
-             <p className="text-muted-foreground">Ask for styles, colors, occasions, and more.</p>
-        </div>
+      {isFocused && query.length === 0 && (
+        <Card className="absolute top-full mt-2 w-full z-50 shadow-2xl">
+            <div className="text-center py-8">
+                <p className="text-muted-foreground">Ask for styles, colors, occasions, and more.</p>
+            </div>
+        </Card>
       )}
-    </DialogContent>
+    </div>
   );
 }

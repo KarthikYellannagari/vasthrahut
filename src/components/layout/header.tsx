@@ -4,7 +4,6 @@
 import Link from "next/link";
 import {
   Menu,
-  Search,
   ShoppingCart,
   User,
 } from "lucide-react";
@@ -105,11 +104,10 @@ export default function Header() {
             <div className="flex items-center gap-1">
               <Dialog open={isSearchOpen} onOpenChange={setIsSearchOpen}>
                 <DialogTrigger asChild>
-                  <Button variant="ghost" size="icon" aria-label="Search">
-                      <Search className="h-4 w-4" />
-                  </Button>
+                  <div className="relative search-bar-container hidden sm:block">
+                     <SearchDialog onSelectResult={() => setIsSearchOpen(false)} />
+                  </div>
                 </DialogTrigger>
-                <SearchDialog onSelectResult={() => setIsSearchOpen(false)} />
               </Dialog>
 
               <ThemeToggle />
