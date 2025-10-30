@@ -57,21 +57,21 @@ export default function CategoryPage() {
       <Breadcrumb className="mb-8">
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            <BreadcrumbLink href="/" className={cn(isMenCategory && "text-white/60 hover:text-white")}>Home</BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator />
+          <BreadcrumbSeparator className={cn(isMenCategory && "text-white/60")} />
           <BreadcrumbItem>
-            <BreadcrumbLink href="/shop/featured">Shop</BreadcrumbLink>
+            <BreadcrumbLink href="/shop/featured" className={cn(isMenCategory && "text-white/60 hover:text-white")}>Shop</BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator />
+          <BreadcrumbSeparator className={cn(isMenCategory && "text-white/60")} />
           <BreadcrumbItem>
-            <BreadcrumbPage>{categoryName}</BreadcrumbPage>
+            <BreadcrumbPage className={cn(isMenCategory && "text-white")}>{categoryName}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
       
-      <h1 className="text-3xl font-bold tracking-tight mb-2">{categoryName} Collection</h1>
-      <p className="text-muted-foreground mb-8">
+      <h1 className={cn("text-3xl font-bold tracking-tight mb-2", isMenCategory && "text-white")}>{categoryName} Collection</h1>
+      <p className={cn("text-muted-foreground mb-8", isMenCategory && "text-white/80")}>
         Explore our curated collection of apparel for {categoryName.toLowerCase()}.
       </p>
 
