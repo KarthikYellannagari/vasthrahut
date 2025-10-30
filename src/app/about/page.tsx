@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-yellow-50/50 via-transparent to-gray-100/50 dark:from-gray-900/50 dark:to-gray-950/50">
       <div className="absolute inset-0 flex items-center justify-center -z-10">
-        <Shirt className="h-[40rem] w-[40rem] text-gray-200/50 dark:text-gray-800/50 opacity-20" strokeWidth={0.5} />
+        <Shirt className="h-[40rem] w-[40rem] text-gray-200/70 dark:text-gray-800/30 opacity-40" strokeWidth={0.5} />
       </div>
       <div className="container py-8 md:py-12 relative z-10">
         <Breadcrumb className="mb-8">
