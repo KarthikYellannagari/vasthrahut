@@ -63,7 +63,7 @@ export function ProductCard({ product }: ProductCardProps) {
             src={initialUrl}
             alt={product.name}
             fill
-            className="object-cover w-full h-full transition-opacity duration-300 ease-in-out"
+            className="object-cover w-full h-full transition-all duration-500 ease-in-out group-hover/card:scale-110"
             style={{ willChange: "transform" }}
             data-ai-hint={imageHint}
             onError={(e) => {
