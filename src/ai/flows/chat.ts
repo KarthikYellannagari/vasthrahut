@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileoverview A chatbot flow for VasthraAI.
@@ -22,7 +23,7 @@ export type ChatOutput = z.infer<typeof ChatOutputSchema>;
 const chatPrompt = ai.definePrompt(
     {
       name: 'chatPrompt',
-      model: googleAI.model('gemini-1.5-flash-latest'),
+      model: googleAI.model('gemini-1.5-flash'),
       input: {
         schema: ChatInputSchema,
       },
