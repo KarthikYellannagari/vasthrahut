@@ -26,14 +26,14 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <Card className="overflow-hidden transition-all duration-300 group/card h-full flex flex-col rounded-2xl group-hover:-translate-y-1 bg-white/80 dark:bg-black/50 backdrop-blur-sm shadow-sm hover:shadow-xl">
+    <Card className="overflow-hidden transition-all duration-500 group/card h-full flex flex-col rounded-2xl bg-white/80 dark:bg-black/50 backdrop-blur-sm shadow-sm hover:shadow-xl hover:!scale-105 [transform-style:preserve-3d] hover:[transform:rotateY(10deg)_rotateX(5deg)]">
       <Link href={`/product/${product.id}`} className="group block">
         <div className="overflow-hidden aspect-[3/4] relative">
           <Image
             src={imageUrl}
             alt={product.name}
             fill
-            className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+            className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
             style={{ willChange: "transform" }}
             data-ai-hint={imageHint}
             onError={() => {
@@ -53,7 +53,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
       </Link>
-      <CardContent className="p-4 flex-grow flex flex-col">
+      <CardContent className="p-4 flex-grow flex flex-col [transform:translateZ(40px)]">
         <div className="flex-grow">
           <h3 className="font-semibold text-lg leading-tight truncate">{product.name}</h3>
           <p className="text-sm text-muted-foreground capitalize">{product.fabric}</p>
