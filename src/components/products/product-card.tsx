@@ -4,7 +4,7 @@ import Image from "next/image";
 import type { Product } from "@/lib/types";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star, ShoppingCart } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "../ui/button";
 import { useCart } from "@/context/cart-context";
 
@@ -14,10 +14,10 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
-  const initialUrl = product.images?.[0]?.url || "https://picsum.photos/seed/placeholder/800/1200";
-  const imageHint = product.images?.[0]?.hint || "product image";
-  
-  const [imageUrl, setImageUrl] = useState(initialUrl);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isHovering, setIsHovering] = useState(false);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
   const fallbackImageUrl = "https://picsum.photos/seed/fallback/800/1200";
 
   const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -25,20 +25,49 @@ export function ProductCard({ product }: ProductCardProps) {
     e.stopPropagation();
     addToCart(product, product.sizes[0], product.colors[0]);
   };
+  
+  useEffect(() => {
+    if (isHovering && product.images.length > 1) {
+      intervalRef.current = setInterval(() => {
+        setCurrentImageIndex((prevIndex) => (prevIndex + 1) % product.images.length);
+      }, 800); // Change image every 800ms
+    } else {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+      setCurrentImageIndex(0); // Reset to the first image when not hovering
+    }
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [isHovering, product.images.length]);
+
+
+  const currentImage = product.images[currentImageIndex] || product.images[0];
+  const initialUrl = currentImage?.url || "https://picsum.photos/seed/placeholder/800/1200";
+  const imageHint = currentImage?.hint || "product image";
 
   return (
-    <Card className="overflow-hidden transition-all duration-500 group/card h-full flex flex-col rounded-2xl bg-white/80 dark:bg-black/50 backdrop-blur-sm shadow-sm hover:shadow-xl hover:!scale-105 [transform-style:preserve-3d] hover:[transform:rotateY(10deg)_rotateX(5deg)]">
+    <Card 
+      className="overflow-hidden transition-all duration-500 group/card h-full flex flex-col rounded-2xl bg-white/80 dark:bg-black/50 backdrop-blur-sm shadow-sm hover:shadow-xl hover:!scale-105 [transform-style:preserve-3d] hover:[transform:rotateY(10deg)_rotateX(5deg)]"
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+    >
       <Link href={`/product/${product.id}`} className="group block">
         <div className="overflow-hidden aspect-[3/4] relative">
           <Image
-            src={imageUrl}
+            key={currentImageIndex} // Add key to force re-render on image change for transition
+            src={initialUrl}
             alt={product.name}
             fill
-            className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+            className="object-cover w-full h-full transition-opacity duration-300 ease-in-out"
             style={{ willChange: "transform" }}
             data-ai-hint={imageHint}
-            onError={() => {
-              setImageUrl(fallbackImageUrl);
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = fallbackImageUrl;
             }}
           />
           <div className="absolute top-0 right-0 m-2">
