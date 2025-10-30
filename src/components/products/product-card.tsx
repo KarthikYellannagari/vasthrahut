@@ -4,14 +4,18 @@ import type { Product } from "@/lib/types";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Star } from "lucide-react";
+import { useState } from "react";
 
 interface ProductCardProps {
   product: Product;
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const imageUrl = product.images?.[0]?.url || "https://picsum.photos/seed/placeholder/800/1200";
+  const initialUrl = product.images?.[0]?.url || "https://picsum.photos/seed/placeholder/800/1200";
   const imageHint = product.images?.[0]?.hint || "product image";
+  
+  const [imageUrl, setImageUrl] = useState(initialUrl);
+  const fallbackImageUrl = "https://picsum.photos/seed/fallback/800/1200";
 
   return (
     <Link href={`/product/${product.id}`} className="group block">
@@ -24,6 +28,9 @@ export function ProductCard({ product }: ProductCardProps) {
             className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
             style={{ willChange: "transform" }}
             data-ai-hint={imageHint}
+            onError={() => {
+              setImageUrl(fallbackImageUrl);
+            }}
           />
         </div>
         <CardContent className="p-4 flex-grow flex flex-col">
