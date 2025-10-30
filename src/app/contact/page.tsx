@@ -94,7 +94,7 @@ export default function ContactPage() {
           <h2 className="text-2xl font-bold mb-4">Contact Information</h2>
           <div className="space-y-4 text-muted-foreground">
             <div className="flex items-start gap-4">
-              <Mail className="h-6 w-6 mt-1 text-primary" />
+              <Mail className="h-5 w-5 mt-1 text-primary" />
               <div>
                 <h3 className="font-semibold text-foreground">Email</h3>
                 <a href="mailto:support@vasthrahut.com" className="hover:underline">
@@ -103,7 +103,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <Phone className="h-6 w-6 mt-1 text-primary" />
+              <Phone className="h-5 w-5 mt-1 text-primary" />
               <div>
                 <h3 className="font-semibold text-foreground">Phone</h3>
                 <a href="tel:+919876543210" className="hover:underline">
@@ -112,7 +112,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <MapPin className="h-6 w-6 mt-1 text-primary" />
+              <MapPin className="h-5 w-5 mt-1 text-primary" />
               <div>
                 <h3 className="font-semibold text-foreground">Location</h3>
                 <p>Hyderabad, India</p>

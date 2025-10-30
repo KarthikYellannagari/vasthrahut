@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -52,7 +53,7 @@ export default function Header() {
               className="md:hidden mr-2"
               aria-label="Toggle Navigation"
             >
-              <Menu className="h-6 w-6" />
+              <Menu className="h-5 w-5" />
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="w-[300px] sm:w-[400px]">
@@ -88,11 +89,11 @@ export default function Header() {
               <Logo />
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               <Dialog open={isSearchOpen} onOpenChange={setIsSearchOpen}>
                 <DialogTrigger asChild>
                   <Button variant="ghost" size="icon" aria-label="Search">
-                      <Search className="h-5 w-5" />
+                      <Search className="h-4 w-4" />
                   </Button>
                 </DialogTrigger>
                 <SearchDialog onSelectResult={() => setIsSearchOpen(false)} />
@@ -101,14 +102,14 @@ export default function Header() {
               <ThemeToggle />
               <Button variant="ghost" size="icon" asChild aria-label="User Account">
                   <Link href="/login">
-                      <User className="h-5 w-5" />
+                      <User className="h-4 w-4" />
                   </Link>
               </Button>
               <Button variant="ghost" size="icon" className="relative" asChild aria-label="Shopping Cart">
                   <Link href="/cart">
-                      <ShoppingCart className="h-5 w-5" />
+                      <ShoppingCart className="h-4 w-4" />
                       {cartCount > 0 && (
-                          <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 justify-center p-0 text-xs">{cartCount}</Badge>
+                          <Badge variant="destructive" className="absolute -top-1 -right-1 h-4 w-4 justify-center p-0 text-[10px]">{cartCount}</Badge>
                       )}
                   </Link>
               </Button>

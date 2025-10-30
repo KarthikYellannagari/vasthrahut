@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 import { Logo } from "../logo";
@@ -37,11 +38,11 @@ export default function Footer() {
             <div className="flex flex-col gap-4 lg:col-span-1">
                 <Logo />
                 <p className="text-sm text-muted-foreground">Modern fashion for everyone.</p>
-                <div className="flex gap-2">
+                <div className="flex gap-1">
                     {socialLinks.map(({ icon: Icon, href, name }) => (
                         <Button key={name} variant="ghost" size="icon" asChild>
                             <a href={href} aria-label={name} target="_blank" rel="noopener noreferrer">
-                                <Icon className="h-5 w-5" />
+                                <Icon className="h-4 w-4" />
                             </a>
                         </Button>
                     ))}

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useCart } from '@/context/cart-context';
@@ -41,7 +42,7 @@ export default function CartPage() {
       </Breadcrumb>
       {cartItems.length === 0 ? (
         <div className="text-center py-24">
-          <ShoppingCart className="mx-auto h-24 w-24 text-muted-foreground" />
+          <ShoppingCart className="mx-auto h-20 w-20 text-muted-foreground" />
           <h1 className="mt-4 text-3xl font-bold tracking-tight">Your cart is empty</h1>
           <p className="mt-2 text-lg text-muted-foreground">
             Looks like you haven't added anything to your cart yet.
@@ -87,7 +88,7 @@ export default function CartPage() {
                               className="h-8 w-8"
                               onClick={() => updateQuantity(item.id, item.quantity - 1)}
                             >
-                              <Minus className="h-4 w-4" />
+                              <Minus className="h-3 w-3" />
                             </Button>
                             <span className="w-8 text-center text-sm">{item.quantity}</span>
                             <Button
@@ -96,7 +97,7 @@ export default function CartPage() {
                               className="h-8 w-8"
                               onClick={() => updateQuantity(item.id, item.quantity + 1)}
                             >
-                              <Plus className="h-4 w-4" />
+                              <Plus className="h-3 w-3" />
                             </Button>
                           </div>
                           <Button
@@ -105,7 +106,7 @@ export default function CartPage() {
                             className="text-muted-foreground hover:text-destructive"
                             onClick={() => removeFromCart(item.id)}
                           >
-                            <Trash2 className="h-5 w-5" />
+                            <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
                       </div>

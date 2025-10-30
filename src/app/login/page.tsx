@@ -173,7 +173,7 @@ export default function LoginPage() {
                     </div>
                 </div>
                 <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading}>
-                    <Chrome className="mr-2 h-4 w-4" />
+                    <Chrome className="mr-2 h-3 w-3" />
                     Sign in with Google
                 </Button>
             </CardContent>
@@ -245,7 +245,7 @@ export default function LoginPage() {
                     </div>
                 </div>
                 <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading}>
-                    <Chrome className="mr-2 h-4 w-4" />
+                    <Chrome className="mr-2 h-3 w-3" />
                     Sign in with Google
                 </Button>
             </CardContent>

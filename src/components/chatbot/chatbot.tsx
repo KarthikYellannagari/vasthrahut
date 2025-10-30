@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
@@ -81,11 +82,11 @@ export function Chatbot() {
   return (
     <>
       <Button
-        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg z-50"
+        className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg z-50"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Toggle Chatbot"
       >
-        {isOpen ? <X className="h-8 w-8" /> : <Bot className="h-8 w-8" />}
+        {isOpen ? <X className="h-6 w-6" /> : <Bot className="h-6 w-6" />}
       </Button>
 
       {isOpen && (
@@ -113,7 +114,7 @@ export function Chatbot() {
                       {message.role === 'assistant' && (
                         <Avatar className="w-8 h-8">
                           <AvatarFallback className="bg-primary text-primary-foreground">
-                            <Bot className="h-5 w-5" />
+                            <Bot className="h-4 w-4" />
                           </AvatarFallback>
                         </Avatar>
                       )}
@@ -130,7 +131,7 @@ export function Chatbot() {
                       {message.role === 'user' && (
                          <Avatar className="w-8 h-8">
                           <AvatarFallback>
-                            <User className="h-5 w-5" />
+                            <User className="h-4 w-4" />
                           </AvatarFallback>
                         </Avatar>
                       )}
@@ -140,7 +141,7 @@ export function Chatbot() {
                     <div className="flex justify-start">
                        <Avatar className="w-8 h-8 mr-3">
                           <AvatarFallback className="bg-primary text-primary-foreground">
-                            <Bot className="h-5 w-5" />
+                            <Bot className="h-4 w-4" />
                           </AvatarFallback>
                         </Avatar>
                       <div className="bg-muted rounded-2xl rounded-bl-none p-3">
@@ -165,7 +166,7 @@ export function Chatbot() {
                   disabled={isLoading}
                 />
                 <Button type="submit" size="icon" disabled={isLoading}>
-                  <Send className="h-5 w-5" />
+                  <Send className="h-4 w-4" />
                 </Button>
               </form>
             </div>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useTransition } from 'react';
@@ -43,14 +44,14 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
         </DialogDescription>
       </DialogHeader>
       <div className="flex items-center px-4 border-b">
-        <Search className="h-5 w-5 text-muted-foreground"/>
+        <Search className="h-4 w-4 text-muted-foreground"/>
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="e.g., 'a dress for a summer party'"
           className="w-full border-0 focus-visible:ring-0 focus-visible:ring-offset-0 h-12 text-base"
         />
-        {isPending && <Loader2 className="h-5 w-5 text-muted-foreground animate-spin" />}
+        {isPending && <Loader2 className="h-4 w-4 text-muted-foreground animate-spin" />}
       </div>
       
       {query.length > 0 && (
