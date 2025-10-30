@@ -15,7 +15,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { Star, Truck, ShieldCheck, Heart } from 'lucide-react';
+import { Star, Truck, ShieldCheck, Heart, ChevronLeft, ChevronRight } from 'lucide-react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useCart } from '@/context/cart-context';
@@ -104,7 +104,10 @@ export default function ProductDetailPage() {
   const [selectedColor, setSelectedColor] = useState<string | undefined>(
     product?.colors[0]
   );
-  const [mainImage, setMainImage] = useState(product?.images[0]?.url);
+  
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const mainImage = product?.images[currentImageIndex]?.url;
+
   const [isInWishlist, setIsInWishlist] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const { addToCart } = useCart();
@@ -144,6 +147,14 @@ export default function ProductDetailPage() {
     }
     setIsInWishlist(!isInWishlist);
   };
+  
+  const handleNextImage = () => {
+    setCurrentImageIndex((prevIndex) => (prevIndex + 1) % product.images.length);
+  };
+
+  const handlePrevImage = () => {
+    setCurrentImageIndex((prevIndex) => (prevIndex - 1 + product.images.length) % product.images.length);
+  };
 
   const categoryName =
     product.category.charAt(0).toUpperCase() + product.category.slice(1);
@@ -170,7 +181,7 @@ export default function ProductDetailPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
         <div className="grid grid-cols-1 gap-4">
-          <div className="aspect-[3/4] w-full overflow-hidden rounded-2xl shadow-lg">
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl shadow-lg group">
             <Image
               src={mainImage || product.images[0].url}
               alt={product.name}
@@ -178,6 +189,14 @@ export default function ProductDetailPage() {
               height={1600}
               className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
             />
+             <div className="absolute inset-0 flex items-center justify-between px-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <Button size="icon" variant="ghost" className="bg-background/50 hover:bg-background/80 rounded-full h-8 w-8" onClick={handlePrevImage}>
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+              <Button size="icon" variant="ghost" className="bg-background/50 hover:bg-background/80 rounded-full h-8 w-8" onClick={handleNextImage}>
+                <ChevronRight className="h-5 w-5" />
+              </Button>
+            </div>
           </div>
           <div className="grid grid-cols-4 gap-4">
             {product.images.map((image, index) => (
@@ -185,11 +204,11 @@ export default function ProductDetailPage() {
                 key={index}
                 className={cn(
                   'aspect-square w-full overflow-hidden rounded-lg border-2',
-                  mainImage === image.url
+                  currentImageIndex === index
                     ? 'border-primary'
                     : 'border-transparent'
                 )}
-                onClick={() => setMainImage(image.url)}
+                onClick={() => setCurrentImageIndex(index)}
               >
                 <Image
                   src={image.url}
