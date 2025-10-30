@@ -11,6 +11,8 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { nanoid } from 'nanoid';
 import { cn } from '@/lib/utils';
 import { chat } from '@/ai/flows/chat';
+import { synthesizeSpeech } from '@/ai/flows/tts';
+
 
 export interface Message {
   id: string;
@@ -24,18 +26,34 @@ export function Chatbot() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [audioSrc, setAudioSrc] = useState<string | null>(null);
 
    useEffect(() => {
     if (isOpen && messages.length === 0) {
       // Welcome message
+      const welcomeText = "Hi! I'm VasthraAI, your personal AI assistant. How can I help you?";
       const welcomeMessage: Message = {
         id: nanoid(),
-        text: "Hi! I'm VasthraAI. How can I help you find the perfect outfit today?",
+        text: welcomeText,
         role: 'assistant',
       };
       setMessages([welcomeMessage]);
+
+      // Synthesize speech for the welcome message
+      synthesizeSpeech(welcomeText)
+        .then(audioDataUri => {
+          setAudioSrc(audioDataUri);
+        })
+        .catch(console.error);
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (audioSrc && audioRef.current) {
+        audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
+    }
+  }, [audioSrc]);
 
   useEffect(() => {
     // Scroll to the bottom when messages change
@@ -81,6 +99,7 @@ export function Chatbot() {
 
   return (
     <>
+      <audio ref={audioRef} src={audioSrc || undefined} />
       <Button
         className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg z-50"
         onClick={() => setIsOpen(!isOpen)}
