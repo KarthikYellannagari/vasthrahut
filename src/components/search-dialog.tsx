@@ -25,6 +25,11 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [isPending, startTransition] = useTransition();
   const [isFocused, setIsFocused] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const {
     transcript,
@@ -87,7 +92,7 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
             {isPending ? (
                 <Loader2 className="absolute right-12 h-4 w-4 text-muted-foreground animate-spin" />
             ) : (
-                browserSupportsSpeechRecognition && (
+                isClient && browserSupportsSpeechRecognition && (
                 <Button variant="ghost" size="icon" onClick={handleListen} className={cn("absolute right-3 h-8 w-8 rounded-full", listening && "text-destructive")}>
                     {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
                 </Button>
