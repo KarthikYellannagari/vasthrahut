@@ -6,6 +6,21 @@ import type { Product } from './types';
 export const products: Product[] = [
   // --- MEN'S SHIRTS ---
   {
+    id: 'men-shirt-essential-1',
+    name: 'Essential Everyday Shirt',
+    description: 'A versatile and comfortable button-down shirt, perfect for any occasion. Made from a soft, breathable fabric for all-day wear.',
+    price: 68.0,
+    images: [{ url: 'https://storage.googleapis.com/aai-sit-dev-squad-dev-data/user-codelab-images/e7e9e73d-71b3-4876-96b1-382903337e72.jpeg', hint: 'button-down shirts' }],
+    category: 'men',
+    subcategory: 'shirts',
+    tags: ['casual', 'workwear', 'essential'],
+    stock: 120,
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Terracotta', 'Forest Green', 'Deep Navy', 'Sky Blue', 'Classic White', 'Jet Black'],
+    fabric: 'Cotton Blend',
+    rating: 4.8,
+  },
+  {
     id: 'men-shirt-formal-1',
     name: 'Classic Oxford Formal Shirt',
     description: 'A timeless white formal shirt made from premium Oxford cotton. Essential for any professional wardrobe.',
