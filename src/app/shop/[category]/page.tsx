@@ -52,11 +52,13 @@ export default function CategoryPage() {
 
   const isMenCategory = category === 'men';
   const isWomenCategory = category === 'women';
+  const isKidsCategory = category === 'kids';
 
   return (
     <div className={cn("container py-8 transition-all duration-300", 
       isMenCategory && "bg-gradient-to-br from-black via-blue-900/50 to-black dark:from-black dark:via-blue-950/70 dark:to-black rounded-3xl my-4",
-      isWomenCategory && "bg-gradient-to-br from-rose-100 via-violet-200 to-amber-50 dark:from-rose-900/50 dark:via-violet-900/50 dark:to-amber-900/50 rounded-3xl my-4 bg-[length:200%_200%] animate-gradient-flow"
+      isWomenCategory && "bg-gradient-to-br from-rose-100 via-violet-200 to-amber-50 dark:from-rose-900/50 dark:via-violet-900/50 dark:to-amber-900/50 rounded-3xl my-4 bg-[length:200%_200%] animate-gradient-flow",
+      isKidsCategory && "bg-gradient-to-br from-sky-200 via-yellow-100 to-sky-200 dark:from-sky-900/50 dark:via-yellow-900/50 dark:to-sky-900/50 rounded-3xl my-4 bg-[length:200%_200%] animate-gradient-flow"
     )}>
       <Breadcrumb className="mb-8">
         <BreadcrumbList>
