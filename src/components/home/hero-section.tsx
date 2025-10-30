@@ -20,7 +20,7 @@ export function HeroSection() {
           />
           Your browser does not support the video tag.
         </video>
-        <div className="absolute inset-0 bg-gradient-to-tr from-stone-50/50 via-white/40 to-stone-200/50" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-stone-50/20 via-white/10 to-stone-200/20" />
       </div>
       <div className="relative z-10 text-center p-4">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-4 text-foreground drop-shadow-lg">
