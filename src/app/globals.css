@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -77,6 +78,7 @@
     background-size: cover;
     background-attachment: fixed;
     background-position: center;
+    transition: background-color 0.3s ease-in-out;
   }
   .dark body {
     background-color: hsl(var(--background));
