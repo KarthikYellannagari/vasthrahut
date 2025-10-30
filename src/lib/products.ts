@@ -11,7 +11,7 @@ export const products: Product[] = [
     description: 'A versatile and comfortable button-down shirt, perfect for any occasion. Made from a soft, breathable fabric for all-day wear.',
     price: 68.0,
     images: [{ url: 'https://storage.googleapis.com/aai-sit-dev-squad-dev-data/user-codelab-images/e7e9e73d-71b3-4876-96b1-382903337e72.jpeg', hint: 'button-down shirts' }],
-    category: 'men',
+    category: 'featured', // Changed to 'featured' to show on home page
     subcategory: 'shirts',
     tags: ['casual', 'workwear', 'essential'],
     stock: 120,
@@ -305,3 +305,5 @@ export const products: Product[] = [
     rating: 4.8,
   },
 ];
+
+    
