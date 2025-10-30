@@ -6,10 +6,10 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
 const socialLinks = [
-  { icon: Facebook, href: "#", name: "Facebook" },
-  { icon: Instagram, href: "#", name: "Instagram" },
-  { icon: Twitter, href: "#", name: "Twitter" },
-  { icon: Youtube, href: "#", name: "YouTube" },
+  { icon: Facebook, href: "#", name: "Facebook", color: "text-[#1877F2]" },
+  { icon: Instagram, href: "#", name: "Instagram", color: "text-[#E4405F]" },
+  { icon: Twitter, href: "#", name: "Twitter", color: "text-[#1DA1F2]" },
+  { icon: Youtube, href: "#", name: "YouTube", color: "text-[#FF0000]" },
 ];
 
 const footerLinks = [
@@ -39,10 +39,10 @@ export default function Footer() {
                 <Logo />
                 <p className="text-sm text-muted-foreground">Modern fashion for everyone.</p>
                 <div className="flex gap-1">
-                    {socialLinks.map(({ icon: Icon, href, name }) => (
+                    {socialLinks.map(({ icon: Icon, href, name, color }) => (
                         <Button key={name} variant="ghost" size="icon" asChild>
                             <a href={href} aria-label={name} target="_blank" rel="noopener noreferrer">
-                                <Icon className="h-4 w-4" />
+                                <Icon className={`h-5 w-5 ${color}`} />
                             </a>
                         </Button>
                     ))}
