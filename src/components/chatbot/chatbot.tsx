@@ -91,8 +91,8 @@ export function Chatbot() {
 
       {isOpen && (
         <div className="fixed bottom-24 right-6 z-50">
-          <Card className="w-[380px] h-[540px] flex flex-col shadow-2xl bg-background/80 backdrop-blur-lg">
-            <CardHeader className="bg-primary text-primary-foreground">
+          <Card className="w-[380px] h-[540px] flex flex-col shadow-2xl animate-glow bg-chatbot-gradient">
+            <CardHeader className="bg-transparent text-primary-foreground">
               <CardTitle className="flex items-center gap-2">
                 <Bot /> VasthraAI
               </CardTitle>
@@ -100,7 +100,7 @@ export function Chatbot() {
                 Your personal fashion assistant.
               </CardDescription>
             </CardHeader>
-            <CardContent className="flex-1 p-0">
+            <CardContent className="flex-1 p-0 bg-background/80 backdrop-blur-lg rounded-t-lg">
               <ScrollArea className="h-full" ref={scrollAreaRef}>
                  <div className="space-y-4 p-4">
                   {messages.map((message) => (
@@ -156,16 +156,16 @@ export function Chatbot() {
                  </div>
               </ScrollArea>
             </CardContent>
-            <div className="p-4 border-t">
+            <div className="p-4 border-t border-white/10">
               <form onSubmit={handleSubmit} className="flex gap-2">
                 <Input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask about fashion..."
-                  className="flex-1"
+                  className="flex-1 bg-transparent text-white placeholder:text-white/60 border-white/20 focus-visible:ring-offset-0 focus-visible:ring-purple-400"
                   disabled={isLoading}
                 />
-                <Button type="submit" size="icon" disabled={isLoading}>
+                <Button type="submit" size="icon" disabled={isLoading} variant="secondary">
                   <Send className="h-4 w-4" />
                 </Button>
               </form>
