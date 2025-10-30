@@ -4,6 +4,7 @@ import { Providers } from './providers';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { FirebaseClientProvider } from '@/firebase';
+import { Chatbot } from '@/components/chatbot/chatbot';
 
 export const metadata: Metadata = {
   title: 'Vasthrahut - Modern Fashion for Everyone',
@@ -40,6 +41,7 @@ export default function RootLayout({
             <div vaul-drawer-wrapper="">
               <div className="relative flex min-h-screen flex-col bg-background">
                 {children}
+                <Chatbot />
               </div>
             </div>
             <Toaster />
