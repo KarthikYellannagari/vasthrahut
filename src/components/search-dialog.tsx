@@ -1,14 +1,15 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useTransition } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { products } from '@/lib/products';
 import type { Product } from '@/lib/types';
 import { Input } from '@/components/ui/input';
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Search } from 'lucide-react';
+import { Search, Loader2 } from 'lucide-react';
 import { ScrollArea } from './ui/scroll-area';
+import { searchProducts } from '@/ai/flows/search';
 
 interface SearchDialogProps {
   onSelectResult: () => void;
@@ -17,18 +18,17 @@ interface SearchDialogProps {
 export function SearchDialog({ onSelectResult }: SearchDialogProps) {
   const [query, setQuery] = useState('');
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+  const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
-    if (query.length > 1) {
-      const lowerCaseQuery = query.toLowerCase();
-      const results = products.filter(
-        (product) =>
-          product.name.toLowerCase().includes(lowerCaseQuery) ||
-          product.description.toLowerCase().includes(lowerCaseQuery) ||
-          product.category.toLowerCase().includes(lowerCaseQuery) ||
-          product.tags.some(tag => tag.toLowerCase().includes(lowerCaseQuery))
-      );
-      setFilteredProducts(results);
+    if (query.length > 2) {
+      startTransition(async () => {
+        const result = await searchProducts(query);
+        const foundProducts = result.productIds
+          .map((id) => products.find((p) => p.id === id))
+          .filter((p): p is Product => p !== undefined);
+        setFilteredProducts(foundProducts);
+      });
     } else {
       setFilteredProducts([]);
     }
@@ -47,9 +47,10 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search for products, brands, and more..."
+          placeholder="e.g., 'a dress for a summer party'"
           className="w-full border-0 focus-visible:ring-0 focus-visible:ring-offset-0 h-12 text-base"
         />
+        {isPending && <Loader2 className="h-5 w-5 text-muted-foreground animate-spin" />}
       </div>
       
       {query.length > 0 && (
@@ -82,6 +83,7 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
                     ))}
                 </div>
                 ) : (
+                !isPending && query.length > 2 &&
                 <div className="text-center py-12">
                     <p className="text-muted-foreground">No products found for &quot;{query}&quot;.</p>
                 </div>
@@ -92,7 +94,7 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
 
       {query.length === 0 && (
         <div className="text-center py-12">
-             <p className="text-muted-foreground">Start typing to search for products.</p>
+             <p className="text-muted-foreground">Ask for styles, colors, occasions, and more.</p>
         </div>
       )}
     </DialogContent>
