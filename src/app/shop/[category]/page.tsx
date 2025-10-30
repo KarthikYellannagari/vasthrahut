@@ -51,27 +51,31 @@ export default function CategoryPage() {
   const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
 
   const isMenCategory = category === 'men';
+  const isWomenCategory = category === 'women';
 
   return (
-    <div className={cn("container py-8", isMenCategory && "bg-gradient-to-br from-black via-blue-900/50 to-black dark:from-black dark:via-blue-950/70 dark:to-black rounded-3xl my-4")}>
+    <div className={cn("container py-8 transition-all duration-300", 
+      isMenCategory && "bg-gradient-to-br from-black via-blue-900/50 to-black dark:from-black dark:via-blue-950/70 dark:to-black rounded-3xl my-4",
+      isWomenCategory && "bg-gradient-to-br from-rose-100 via-violet-200 to-amber-50 dark:from-rose-900/50 dark:via-violet-900/50 dark:to-amber-900/50 rounded-3xl my-4 bg-[length:200%_200%] animate-gradient-flow"
+    )}>
       <Breadcrumb className="mb-8">
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/" className={cn(isMenCategory && "text-white/60 hover:text-white")}>Home</BreadcrumbLink>
+            <BreadcrumbLink href="/" className={cn((isMenCategory || isWomenCategory) && "text-white/60 hover:text-white", isWomenCategory && "text-foreground/60 hover:text-foreground")}>Home</BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator className={cn(isMenCategory && "text-white/60")} />
+          <BreadcrumbSeparator className={cn((isMenCategory || isWomenCategory) && "text-white/60", isWomenCategory && "text-foreground/60")} />
           <BreadcrumbItem>
-            <BreadcrumbLink href="/shop/featured" className={cn(isMenCategory && "text-white/60 hover:text-white")}>Shop</BreadcrumbLink>
+            <BreadcrumbLink href="/shop/featured" className={cn((isMenCategory || isWomenCategory) && "text-white/60 hover:text-white", isWomenCategory && "text-foreground/60 hover:text-foreground")}>Shop</BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator className={cn(isMenCategory && "text-white/60")} />
+          <BreadcrumbSeparator className={cn((isMenCategory || isWomenCategory) && "text-white/60", isWomenCategory && "text-foreground/60")} />
           <BreadcrumbItem>
-            <BreadcrumbPage className={cn(isMenCategory && "text-white")}>{categoryName}</BreadcrumbPage>
+            <BreadcrumbPage className={cn((isMenCategory || isWomenCategory) && "text-white", isWomenCategory && "text-foreground")}>{categoryName}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
       
-      <h1 className={cn("text-3xl font-bold tracking-tight mb-2", isMenCategory && "text-white")}>{categoryName} Collection</h1>
-      <p className={cn("text-muted-foreground mb-8", isMenCategory && "text-white/80")}>
+      <h1 className={cn("text-3xl font-bold tracking-tight mb-2", (isMenCategory || isWomenCategory) && "text-white", isWomenCategory && "text-foreground")}>{categoryName} Collection</h1>
+      <p className={cn("text-muted-foreground mb-8", (isMenCategory || isWomenCategory) && "text-white/80", isWomenCategory && "text-foreground/80")}>
         Explore our curated collection of apparel for {categoryName.toLowerCase()}.
       </p>
 
