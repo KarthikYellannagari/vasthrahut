@@ -1,8 +1,9 @@
+
 "use client";
 
 import type { CartItem, Product } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, useRef } from "react";
 
 interface CartContextType {
   cartItems: CartItem[];
@@ -19,19 +20,33 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const { toast } = useToast();
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const storedCart = localStorage.getItem("cart");
     if (storedCart) {
       setCartItems(JSON.parse(storedCart));
     }
+    // Pre-load the audio on the client
+    audioRef.current = new Audio('https://s3.us-west-2.amazonaws.com/s.cdpn.io/3/success.mp3');
   }, []);
 
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cartItems));
   }, [cartItems]);
 
+  const playSound = () => {
+    if (audioRef.current) {
+      audioRef.current.currentTime = 0; // Rewind to the start
+      audioRef.current.play().catch(error => {
+        // Autoplay can be blocked by the browser, so we log the error silently
+        console.error("Audio playback failed:", error);
+      });
+    }
+  };
+
   const addToCart = (product: Product, size: string, color: string) => {
+    playSound();
     const itemId = `${product.id}-${size}-${color}`;
     const existingItem = cartItems.find((item) => item.id === itemId);
 
