@@ -11,9 +11,9 @@ import {
 } from '@/components/ui/breadcrumb';
 import { notFound, useParams } from 'next/navigation';
 import { products } from '@/lib/products';
-import type { Product } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useEffect, useState, useMemo } from 'react';
+import { cn } from '@/lib/utils';
 
 function ProductGridSkeleton() {
     return (
@@ -60,8 +60,10 @@ export default function CategoryPage() {
 
   const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
 
+  const isMenCategory = category === 'men';
+
   return (
-    <div className="container py-8">
+    <div className={cn("container py-8", isMenCategory && "bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-blue-900/50 dark:via-purple-900/50 dark:to-pink-900/50 rounded-3xl my-4")}>
       <Breadcrumb className="mb-8">
         <BreadcrumbList>
           <BreadcrumbItem>
