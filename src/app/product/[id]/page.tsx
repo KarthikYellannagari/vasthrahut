@@ -105,6 +105,7 @@ export default function ProductDetailPage() {
     product?.colors[0]
   );
   const [mainImage, setMainImage] = useState(product?.images[0]?.url);
+  const [isInWishlist, setIsInWishlist] = useState(false);
 
   const { addToCart } = useCart();
 
@@ -116,6 +117,10 @@ export default function ProductDetailPage() {
     if (product && selectedSize && selectedColor) {
       addToCart(product, selectedSize, selectedColor);
     }
+  };
+
+  const handleToggleWishlist = () => {
+    setIsInWishlist(!isInWishlist);
   };
 
   const categoryName =
@@ -274,8 +279,8 @@ export default function ProductDetailPage() {
             >
               Add to Cart
             </Button>
-            <Button variant="outline" size="icon">
-              <Heart className="h-4 w-4" />
+            <Button variant="outline" size="icon" onClick={handleToggleWishlist}>
+              <Heart className={cn("h-4 w-4", isInWishlist && "fill-destructive text-destructive")} />
             </Button>
           </div>
 
