@@ -2,7 +2,7 @@
 import type { Product } from './types';
 
 export const products: Product[] = [
-  // --- MEN'S SHIRTS ---
+  // --- MEN'S SHIRTS (NEW) ---
   {
     id: 'men-shirt-formal-blue',
     name: 'Azure Cotton Formal Shirt',
@@ -93,7 +93,7 @@ export const products: Product[] = [
     price: 999,
     images: [{ url: 'https://images.unsplash.com/photo-1572099605299-a3c3b0a0b94c?q=80&w=800', hint: 'oversized t-shirt green' }],
     category: 'men',
-    subcategory: 'shirts',
+    subcategory: 't-shirts',
     tags: ['t-shirt', 'oversized', 'streetwear'],
     stock: 200,
     sizes: ['S', 'M', 'L'],
@@ -108,7 +108,7 @@ export const products: Product[] = [
     price: 1199,
     images: [{ url: 'https://images.unsplash.com/photo-1551803091-e3733a762c90?q=80&w=800', hint: 'polo shirt navy' }],
     category: 'men',
-    subcategory: 'shirts',
+    subcategory: 't-shirts',
     tags: ['polo', 'smart-casual'],
     stock: 160,
     sizes: ['S', 'M', 'L', 'XL'],
@@ -161,53 +161,8 @@ export const products: Product[] = [
     fabric: 'Satin',
     rating: 4.9,
   },
-    {
-    id: 'men-blazer-slim-black',
-    name: 'Modern Slim Blazer',
-    description: 'A sleek, modern slim-fit blazer in a versatile black. Perfect for elevating a casual look or for a smart-casual event.',
-    price: 3499,
-    images: [{ url: 'https://images.unsplash.com/photo-1593030206231-dea90d7c0d7f?q=80&w=800', hint: 'slim blazer black' }],
-    category: 'men',
-    subcategory: 'blazers',
-    tags: ['formal', 'party', 'smart-casual'],
-    stock: 70,
-    sizes: ['S', 'M', 'L', 'XL'],
-    colors: ['Black'],
-    fabric: 'Poly-viscose',
-    rating: 4.8,
-  },
-  {
-    id: 'men-kurta-ethnic-white',
-    name: 'Classic White Ethnic Kurta',
-    description: 'An elegant white kurta made from fine cotton, perfect for traditional events and festive occasions. Features intricate chikankari work.',
-    price: 2899,
-    images: [{ url: 'https://images.unsplash.com/photo-1621969423991-b39158c339c6?q=80&w=800', hint: 'ethnic kurta white' }],
-    category: 'men',
-    subcategory: 'ethnic',
-    tags: ['traditional', 'kurta', 'festive'],
-    stock: 85,
-    sizes: ['M', 'L', 'XL', 'XXL'],
-    colors: ['White'],
-    fabric: 'Cotton',
-    rating: 4.9,
-  },
-  {
-    id: 'men-jacket-bomber-green',
-    name: 'Olive Green Bomber Jacket',
-    description: 'A stylish and versatile bomber jacket in olive green. Perfect for layering in transitional weather for a cool, modern look.',
-    price: 3299,
-    images: [{ url: 'https://images.unsplash.com/photo-1574762742939-331c19b08493?q=80&w=800', hint: 'bomber jacket olive' }],
-    category: 'men',
-    subcategory: 'jackets',
-    tags: ['casual', 'bomber', 'outerwear'],
-    stock: 100,
-    sizes: ['S', 'M', 'L', 'XL'],
-    colors: ['Olive Green'],
-    fabric: 'Nylon',
-    rating: 4.7,
-  },
-
-  // --- MEN'S PANTS ---
+    
+  // --- MEN'S PANTS (NEW) ---
   {
     id: 'men-pants-formal-charcoal',
     name: 'Charcoal Grey Formal Trousers',
