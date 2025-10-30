@@ -17,6 +17,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   const fallbackImageUrl = "https://picsum.photos/seed/fallback/800/1200";
 
@@ -37,12 +38,12 @@ export function ProductCard({ product }: ProductCardProps) {
     if (isHovering && product.images.length > 1) {
       intervalRef.current = setInterval(() => {
         setCurrentImageIndex((prevIndex) => (prevIndex + 1) % product.images.length);
-      }, 800); // Change image every 800ms
+      }, 800);
     } else {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
       }
-      setCurrentImageIndex(0); // Reset to the first image when not hovering
+      setCurrentImageIndex(0);
     }
 
     return () => {
@@ -52,6 +53,27 @@ export function ProductCard({ product }: ProductCardProps) {
     };
   }, [isHovering, product.images.length]);
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (cardRef.current) {
+      const { left, top, width, height } = cardRef.current.getBoundingClientRect();
+      const x = e.clientX - left - width / 2;
+      const y = e.clientY - top - height / 2;
+      const rotateX = (-y / height) * 10;
+      const rotateY = (x / width) * 10;
+      cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (cardRef.current) {
+      cardRef.current.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+    }
+    setIsHovering(false);
+  };
+
+  const handleMouseEnter = () => {
+    setIsHovering(true);
+  };
 
   const currentImage = product.images[currentImageIndex] || product.images[0];
   const initialUrl = currentImage?.url || "https://picsum.photos/seed/placeholder/800/1200";
@@ -59,18 +81,20 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Card 
-      className="overflow-hidden transition-all duration-300 group/card h-full flex flex-col rounded-2xl bg-white/80 dark:bg-black/50 backdrop-blur-sm shadow-sm hover:shadow-xl hover:scale-105 hover:-translate-y-2 [transform-style:preserve-3d]"
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
+      ref={cardRef}
+      className="overflow-hidden transition-all duration-200 group/card h-full flex flex-col rounded-2xl bg-white/80 dark:bg-black/50 backdrop-blur-sm shadow-sm hover:shadow-2xl [transform-style:preserve-3d]"
+      onMouseEnter={handleMouseEnter}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
     >
       <Link href={`/product/${product.id}`} className="group block">
-        <div className="overflow-hidden aspect-[3/4] relative">
+        <div className="overflow-hidden aspect-[3/4] relative [transform:translateZ(20px)]">
           <Image
-            key={currentImageIndex} // Add key to force re-render on image change for transition
+            key={currentImageIndex} 
             src={initialUrl}
             alt={product.name}
             fill
-            className="object-cover w-full h-full transition-all duration-500 ease-in-out group-hover/card:scale-110"
+            className="object-cover w-full h-full transition-all duration-500 ease-in-out"
             style={{ willChange: "transform" }}
             data-ai-hint={imageHint}
             onError={(e) => {
