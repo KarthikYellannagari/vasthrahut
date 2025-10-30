@@ -1,6 +1,7 @@
 
 'use client';
 
+import 'regenerator-runtime/runtime';
 import { useState, useEffect, useTransition } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -8,9 +9,12 @@ import { products } from '@/lib/products';
 import type { Product } from '@/lib/types';
 import { Input } from '@/components/ui/input';
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Search, Loader2 } from 'lucide-react';
+import { Search, Loader2, Mic, MicOff } from 'lucide-react';
 import { ScrollArea } from './ui/scroll-area';
 import { searchProducts } from '@/ai/flows/search';
+import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
+import { Button } from './ui/button';
+import { cn } from '@/lib/utils';
 
 interface SearchDialogProps {
   onSelectResult: () => void;
@@ -21,19 +25,51 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [isPending, startTransition] = useTransition();
 
+  const {
+    transcript,
+    listening,
+    browserSupportsSpeechRecognition
+  } = useSpeechRecognition();
+
   useEffect(() => {
-    if (query.length > 2) {
-      startTransition(async () => {
-        const result = await searchProducts(query);
-        const foundProducts = result.productIds
-          .map((id) => products.find((p) => p.id === id))
-          .filter((p): p is Product => p !== undefined);
-        setFilteredProducts(foundProducts);
-      });
-    } else {
-      setFilteredProducts([]);
+    if (transcript) {
+      setQuery(transcript);
     }
-  }, [query]);
+  }, [transcript]);
+
+  useEffect(() => {
+    const performSearch = () => {
+        if (query.length > 2) {
+            startTransition(async () => {
+                const result = await searchProducts(query);
+                const foundProducts = result.productIds
+                .map((id) => products.find((p) => p.id === id))
+                .filter((p): p is Product => p !== undefined);
+                setFilteredProducts(foundProducts);
+            });
+        } else {
+            setFilteredProducts([]);
+        }
+    };
+    
+    // Debounce search
+    const handler = setTimeout(() => {
+        performSearch();
+    }, 300);
+
+    return () => {
+        clearTimeout(handler);
+    };
+}, [query]);
+
+
+  const handleListen = () => {
+    if (listening) {
+      SpeechRecognition.stopListening();
+    } else {
+      SpeechRecognition.startListening({ continuous: true });
+    }
+  };
 
   return (
     <DialogContent className="p-0 sm:max-w-2xl">
@@ -51,6 +87,11 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
           placeholder="e.g., 'a dress for a summer party'"
           className="w-full border-0 focus-visible:ring-0 focus-visible:ring-offset-0 h-12 text-base"
         />
+        {browserSupportsSpeechRecognition && (
+          <Button variant="ghost" size="icon" onClick={handleListen} className={cn(listening && "text-destructive")}>
+            {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+          </Button>
+        )}
         {isPending && <Loader2 className="h-4 w-4 text-muted-foreground animate-spin" />}
       </div>
       

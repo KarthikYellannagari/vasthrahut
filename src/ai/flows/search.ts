@@ -29,9 +29,9 @@ const productSearchPrompt = ai.definePrompt({
   },
   prompt: `You are an intelligent search assistant for an e-commerce clothing store called Vasthrahut. Your task is to help users find products based on their search query.
 
-Analyze the user's query and the provided product catalog. Return a list of product IDs that are the most relevant matches.
+Analyze the user's query and the provided product catalog. The query might be a direct product name, a category, a style, color, fabric, or a conversational request (e.g., "what to wear for a summer party" or "show me black denim jeans").
 
-The query might be a direct product name, a category, a style, or a conversational request (e.g., "what to wear for a summer party").
+Return a list of product IDs that are the most relevant matches. Prioritize exact matches in name, category, and tags.
 
 Return up to 10 relevant product IDs. If no products match, return an empty array.
 
