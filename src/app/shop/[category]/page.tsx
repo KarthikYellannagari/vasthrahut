@@ -9,17 +9,11 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { products } from '@/lib/products';
 import type { Product } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useEffect, useState, useMemo } from 'react';
-
-type CategoryPageProps = {
-  params: {
-    category: string;
-  };
-};
 
 function ProductGridSkeleton() {
     return (
@@ -35,8 +29,9 @@ function ProductGridSkeleton() {
     )
 }
 
-export default function CategoryPage({ params }: CategoryPageProps) {
-  const { category } = params;
+export default function CategoryPage() {
+  const params = useParams();
+  const category = params.category as string;
   const validCategories = ['men', 'women', 'kids', 'featured'];
   
   const [isLoading, setIsLoading] = useState(true);
