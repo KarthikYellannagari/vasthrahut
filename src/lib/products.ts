@@ -5,7 +5,7 @@ export const products: Product[] = [
   // --- MEN'S SHIRTS (NEW) ---
   {
     id: 'men-shirt-formal-blue',
-    name: 'Light Blue Cotton Formal Shirt',
+    name: 'Sky Blue Cotton Shirt',
     description: 'A crisp, light blue formal shirt made from 100% premium cotton. Features a button-down collar and a modern slim fit for a sharp, professional look.',
     price: 1499,
     images: [{ url: 'https://i.pinimg.com/736x/77/90/0a/77900ac0156261792fe55895dd502a05.jpg', hint: 'men fashion' }],
@@ -24,7 +24,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-shirt-checked-red',
-    name: 'Red & Black Checked Flannel Shirt',
+    name: 'Pale Blue Check Shirt',
     description: 'A classic red and black checked shirt crafted from soft flannel. Perfect for a relaxed weekend look, offering both comfort and style.',
     price: 1299,
     images: [{ url: 'https://i.pinimg.com/736x/04/ba/46/04ba46bd3ecfe58f30f1c47820781227.jpg', hint: 'men fashion' }],
@@ -43,7 +43,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-shirt-denim-lightwash',
-    name: 'Light Wash Denim Shirt',
+    name: 'Light Blue Denim Shirt',
     description: 'A versatile light wash denim shirt with folded sleeves for a laid-back vibe. Can be worn as a shirt or layered over a t-shirt.',
     price: 1799,
     images: [{ url: 'https://i.pinimg.com/736x/7d/03/b1/7d03b1e6ea5dd2d2307d5ca486d32b35.jpg', hint: 'men fashion' }],
@@ -58,7 +58,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-shirt-linen-white',
-    name: 'Off-White Summer Linen Shirt',
+    name: 'Dark Blue Denim Jacket',
     description: 'Breathe easy in this relaxed-fit off-white linen shirt. Its lightweight and breathable fabric makes it a perfect choice for hot summer days.',
     price: 1999,
     images: [{ url: 'https://i.pinimg.com/736x/7b/b5/20/7bb520883a31cce03ff95a5b2f19e4f3.jpg', hint: 'men fashion' }],
@@ -73,7 +73,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-shirt-party-floral',
-    name: 'Navy Tropical Floral Print Shirt',
+    name: 'Mid Blue Striped Half-Sleeve Shirt',
     description: 'Make a statement at any party with this navy-based tropical floral print shirt. Cut in a slim fit for a modern silhouette.',
     price: 1599,
     images: [{ url: 'https://i.pinimg.com/736x/57/08/5f/57085f31a17804021bc2cb795acdd349.jpg', hint: 'men fashion' }],
@@ -88,7 +88,7 @@ export const products: Product[] = [
   },
     {
     id: 'men-tshirt-oversized-mint',
-    name: 'Mint Green Oversized T-Shirt',
+    name: 'Beige Casual Shirt',
     description: 'An oversized t-shirt in a refreshing mint green. Made from heavy-gauge cotton for a structured, modern streetwear look.',
     price: 999,
     images: [{ url: 'https://i.pinimg.com/1200x/40/f6/6f/40f66f8d6488e3f2f202d6cd35a8171e.jpg', hint: 'men fashion' }],
@@ -103,7 +103,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-tshirt-polo-navy',
-    name: 'Navy Blue Polo T-Shirt',
+    name: 'Blue Hoodie',
     description: 'A classic navy blue polo with white trim on the collar and sleeves. The perfect blend of smart and casual for any occasion.',
     price: 1199,
     images: [{ url: 'https://i.pinimg.com/736x/7b/32/34/7b323465589bd0875d2743f2edf853ae.jpg', hint: 'men fashion' }],
@@ -118,7 +118,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-shirt-mandarin-olive',
-    name: 'Olive Green Mandarin Collar Shirt',
+    name: 'Olive Green Casual Suit',
     description: 'A sophisticated slim-fit shirt with a mandarin collar. The olive green color adds a touch of earthy elegance to your wardrobe.',
     price: 1699,
     images: [{ url: 'https://i.pinimg.com/1200x/1b/e5/35/1be535ed2f520470788e3dbabfeba9bf.jpg', hint: 'men fashion' }],
@@ -133,7 +133,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-shirt-striped-grey',
-    name: 'Grey Striped Half-Sleeve Shirt',
+    name: 'Brown Oversized Suit',
     description: 'A clean and minimal half-sleeve shirt with subtle white and grey stripes. Perfect for a refined yet casual summer look.',
     price: 1399,
     images: [{ url: 'https://i.pinimg.com/736x/a7/50/a3/a750a305dbbd67caa29451a7dec13db1.jpg', hint: 'men fashion' }],
@@ -165,7 +165,7 @@ export const products: Product[] = [
   // --- MEN'S PANTS (NEW) ---
   {
     id: 'men-pants-formal-charcoal',
-    name: 'Charcoal Grey Formal Trousers',
+    name: 'Charcoal Grey Formal Pants',
     description: 'Tailored for a sharp silhouette, these charcoal grey trousers are a cornerstone of any formal wardrobe. Straight fit for timeless appeal.',
     price: 2199,
     images: [{ url: 'https://i.pinimg.com/736x/d8/1a/f8/d81af856f671f045137f4843339c77d3.jpg', hint: 'men fashion' }],
@@ -180,7 +180,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-pants-jeans-darkblue',
-    name: 'Dark Blue Slim Fit Jeans',
+    name: 'Light Blue Slim Fit Jeans',
     description: 'A modern essential, these slim-fit jeans in a dark blue wash are perfect for any casual or smart-casual outfit.',
     price: 1899,
     images: [{ url: 'https://i.pinimg.com/1200x/76/e8/18/76e8186de8c39d0bb1de195231227f31.jpg', hint: 'men fashion' }],
@@ -195,7 +195,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-pants-jeans-ripped',
-    name: 'Light Blue Ripped Denim Jeans',
+    name: 'Black Wide-Leg Pants',
     description: 'Add an edge to your look with these light blue ripped jeans. Styled with fashionable tears for a contemporary streetwear aesthetic.',
     price: 2299,
     images: [{ url: 'https://i.pinimg.com/736x/37/65/a7/3765a7c005bf6d7be7aa21845406f31f.jpg', hint: 'men fashion' }],
@@ -210,7 +210,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-pants-chinos-beige',
-    name: 'Beige Stretch Cotton Chinos',
+    name: 'White Pants',
     description: 'The ultimate versatile pants. These beige chinos are made from stretch cotton for maximum comfort and a clean, smart look.',
     price: 1599,
     images: [{ url: 'https://i.pinimg.com/736x/73/30/e2/7330e2ca9868647ecd26c6fd9a3b5b56.jpg', hint: 'men fashion' }],
@@ -225,7 +225,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-pants-cargo-olive',
-    name: 'Olive Green Cargo Pants',
+    name: 'Light Grey Cargo Pants',
     description: 'Functional and stylish, these olive green cargo pants feature multiple pockets and a relaxed fit for utility and comfort.',
     price: 1999,
     images: [{ url: 'https://i.pinimg.com/1200x/65/73/10/65731090682f05635fa1c6569c3f8dba.jpg', hint: 'men fashion' }],
@@ -240,7 +240,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-pants-joggers-black',
-    name: 'Black Athletic Jogger Pants',
+    name: 'Royal Black Linen Suit',
     description: 'Comfortable and sleek black joggers with white side stripes. Perfect for the gym, running errands, or lounging in style.',
     price: 1499,
     images: [{ url: 'https://i.pinimg.com/736x/b1/88/78/b18878702d8751dff8e7053ee612190f.jpg', hint: 'men fashion' }],
@@ -255,7 +255,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-pants-linen-white',
-    name: 'White Linen Beach Pants',
+    name: 'Beach Casual Suit',
     description: 'Lightweight and airy white linen pants with a drawstring waist. Your perfect companion for a beach vacation or a relaxed summer day.',
     price: 2599,
     images: [{ url: 'https://i.pinimg.com/736x/d3/e5/69/d3e569c7ea7c8fcad0eac44995deef1d.jpg', hint: 'men fashion' }],
@@ -270,7 +270,7 @@ export const products: Product[] = [
   },
   {
     id: 'men-shirt-printed-white',
-    name: 'White Abstract Printed Shirt',
+    name: 'Denim Jacket',
     description: 'A stylish white shirt with a unique abstract print. Perfect for making a subtle statement.',
     price: 1599,
     images: [{ url: 'https://i.pinimg.com/736x/2a/f9/e0/2af9e0a5ab117d7b8cfdc4a78b26a947.jpg', hint: 'abstract printed shirt' }],
