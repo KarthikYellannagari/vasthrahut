@@ -19,6 +19,7 @@ import { useCart } from "@/context/cart-context";
 import { Badge } from "../ui/badge";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
+import { SearchDialog } from "../search-dialog";
 
 
 const navLinks = [
@@ -32,6 +33,7 @@ const navLinks = [
 export default function Header() {
   const { cartCount } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,7 +51,7 @@ export default function Header() {
       <div className="container flex h-16 items-center">
         {/* Left Section - Mobile Menu & Desktop Logo */}
         <div className="flex items-center">
-            <Sheet>
+            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
                 <SheetTrigger asChild>
                     <Button
                     variant="ghost"
@@ -67,6 +69,7 @@ export default function Header() {
                         <Link
                         key={link.href}
                         href={link.href}
+                        onClick={() => setIsMenuOpen(false)}
                         className="text-lg font-medium text-foreground/80 transition-colors hover:text-foreground"
                         >
                         {link.label}
@@ -80,21 +83,13 @@ export default function Header() {
             </div>
         </div>
 
-        {/* Center Section - Desktop Navigation */}
-        <nav className="hidden md:flex flex-1 justify-center items-center gap-6">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        {/* Center Section - Desktop Navigation & Search */}
+        <div className="hidden md:flex flex-1 justify-center items-center gap-6">
+          <SearchDialog onSelectResult={() => {}} />
+        </div>
         
         {/* Mobile Logo */}
-        <div className="md:hidden flex-1 flex justify-start items-center ml-4">
+        <div className="md:hidden flex-1 flex justify-center items-center">
           <Logo />
         </div>
 
@@ -116,6 +111,9 @@ export default function Header() {
           </Button>
         </div>
       </div>
+       <div className="md:hidden container pb-2">
+         <SearchDialog onSelectResult={() => {}} />
+       </div>
     </header>
   );
 }

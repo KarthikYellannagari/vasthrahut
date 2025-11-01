@@ -78,27 +78,30 @@ export function SearchDialog({ onSelectResult }: SearchDialogProps) {
   const showResults = isFocused && query.length > 0;
 
   return (
-    <div className="relative w-full max-w-md mx-auto">
-        <div className="relative flex items-center search-bar-gradient-bg rounded-full shadow-md">
+    <div className="relative w-full max-w-lg mx-auto">
+        <form className="relative flex items-center search-bar-gradient-bg rounded-full shadow-md" onSubmit={(e) => e.preventDefault()}>
             <Search className="absolute left-4 h-5 w-5 text-muted-foreground pointer-events-none"/>
             <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setTimeout(() => setIsFocused(false), 150)}
-            placeholder="Describe what you’re looking for…"
-            className="w-full border-0 focus-visible:ring-0 focus-visible:ring-offset-0 h-11 text-base bg-transparent rounded-full pl-12 pr-12 search-bar-glow"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setTimeout(() => setIsFocused(false), 200)}
+              placeholder="Describe what you’re looking for…"
+              className="w-full border-0 focus-visible:ring-0 focus-visible:ring-offset-0 h-11 text-base bg-transparent rounded-full pl-12 pr-20 search-bar-glow"
             />
             {isPending ? (
                 <Loader2 className="absolute right-12 h-4 w-4 text-muted-foreground animate-spin" />
             ) : (
                 isClient && browserSupportsSpeechRecognition && (
-                <Button variant="ghost" size="icon" onClick={handleListen} className={cn("absolute right-3 h-8 w-8 rounded-full", listening && "text-destructive")}>
+                <Button variant="ghost" size="icon" type="button" onClick={handleListen} className={cn("absolute right-10 h-8 w-8 rounded-full", listening && "text-destructive animate-pulse")}>
                     {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
                 </Button>
                 )
             )}
-        </div>
+            <Button type="submit" size="icon" className="absolute right-1 h-9 w-9 rounded-full">
+                <Search className="h-4 w-4"/>
+            </Button>
+        </form>
       
       {showResults && (
         <Card className="absolute top-full mt-2 w-full z-50 shadow-2xl">
