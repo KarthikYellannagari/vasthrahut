@@ -111,11 +111,11 @@ export function Chatbot() {
       {isOpen && (
         <div className="fixed bottom-24 right-6 z-50">
           <Card className="w-[380px] h-[540px] flex flex-col shadow-2xl animate-glow bg-chatbot-gradient">
-            <CardHeader className="bg-transparent text-primary-foreground">
-              <CardTitle className="flex items-center gap-2">
+            <CardHeader className="bg-transparent text-white">
+              <CardTitle className="flex items-center gap-2 text-white">
                 <Bot /> VasthraAI
               </CardTitle>
-              <CardDescription className="text-primary-foreground/80">
+              <CardDescription className="text-white/80">
                 Your personal fashion assistant.
               </CardDescription>
             </CardHeader>
