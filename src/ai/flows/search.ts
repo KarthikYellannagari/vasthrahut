@@ -17,7 +17,7 @@ export type SearchOutput = z.infer<typeof SearchOutputSchema>;
 
 const productSearchPrompt = ai.definePrompt({
   name: 'productSearchPrompt',
-  model: 'googleai/gemini-1.5-pro',
+  model: 'gemini-1.5-pro',
   input: {
     schema: z.object({
       query: z.string(),
