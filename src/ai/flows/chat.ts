@@ -22,7 +22,7 @@ export type ChatOutput = z.infer<typeof ChatOutputSchema>;
 const chatPrompt = ai.definePrompt(
     {
       name: 'chatPrompt',
-      model: 'gemini-1.5-pro',
+      model: 'gemini-1.5-pro-latest',
       input: {
         schema: ChatInputSchema,
       },
