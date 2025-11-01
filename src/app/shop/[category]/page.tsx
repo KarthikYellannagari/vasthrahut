@@ -13,9 +13,10 @@ import {
 import { notFound, useParams } from 'next/navigation';
 import { products } from '@/lib/products';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Product } from '@/lib/types';
+import { ProductFilter, Filters } from '@/components/products/product-filter';
 
 function ProductGridSkeleton() {
     return (
@@ -33,22 +34,32 @@ function ProductGridSkeleton() {
 
 export default function CategoryPage() {
   const params = useParams();
-  const category = params.category as string;
+  const initialCategory = params.category as string;
   const validCategories = ['men', 'women', 'kids', 'featured', 'all'];
 
+  const [filters, setFilters] = useState<Filters>({
+    category: validCategories.includes(initialCategory) ? initialCategory : 'all',
+    priceRange: [0, Math.max(...products.map(p => p.price))]
+  });
+
   const filteredProducts = useMemo(() => {
-    if (category === 'all') {
-      return products;
-    }
-    return products.filter((p) => p.category === category);
-  }, [category]);
+    return products.filter((product) => {
+        const categoryMatch = filters.category === 'all' || product.category === filters.category;
+        const priceMatch = product.price >= filters.priceRange[0] && product.price <= filters.priceRange[1];
+        return categoryMatch && priceMatch;
+    });
+  }, [filters]);
 
 
-  if (!validCategories.includes(category)) {
+  if (!validCategories.includes(initialCategory)) {
     notFound();
   }
 
-  const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
+  const handleApplyFilters = (newFilters: Filters) => {
+    setFilters(newFilters);
+  };
+
+  const categoryName = filters.category.charAt(0).toUpperCase() + filters.category.slice(1);
 
   return (
     <div className="container py-8">
@@ -60,7 +71,7 @@ export default function CategoryPage() {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-                <BreadcrumbLink href="/shop/featured">Shop</BreadcrumbLink>
+                <BreadcrumbLink href="/shop/all">Shop</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -68,14 +79,17 @@ export default function CategoryPage() {
             </BreadcrumbItem>
             </BreadcrumbList>
         </Breadcrumb>
-        
-        <h1 className="text-3xl font-bold tracking-tight mb-2">{categoryName} Collection</h1>
-        <p className="text-muted-foreground mb-8">
-            Explore our curated collection of apparel for {category.toLowerCase() === 'all' ? 'everyone' : categoryName.toLowerCase()}.
-        </p>
 
-        {/* TODO: Add filtering and sorting UI here */}
-        
+        <div className="flex justify-between items-center mb-8">
+            <div>
+                <h1 className="text-3xl font-bold tracking-tight mb-2">{categoryName} Collection</h1>
+                <p className="text-muted-foreground">
+                    Explore our curated collection of apparel.
+                </p>
+            </div>
+            <ProductFilter onApplyFilters={handleApplyFilters} />
+        </div>
+
         {filteredProducts.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
                 {filteredProducts.map((product) => (
@@ -86,7 +100,7 @@ export default function CategoryPage() {
             <div className="text-center py-16">
                 <h2 className="text-2xl font-semibold">No Products Found</h2>
                 <p className="mt-2">
-                    There are currently no products in the {categoryName} collection.
+                    Try adjusting your filters to find what you&apos;re looking for.
                 </p>
             </div>
         )}
