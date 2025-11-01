@@ -50,36 +50,27 @@ export default function CategoryPage() {
 
   const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
 
-  const isMenCategory = category === 'men';
-  const isWomenCategory = category === 'women';
-  const isKidsCategory = category === 'kids';
-
-  const isSpecialCategory = isMenCategory || isWomenCategory || isKidsCategory;
-
   return (
-    <div className={cn("relative container py-8 transition-all duration-300", 
-      isSpecialCategory && "cosmic-bg rounded-3xl",
-      isKidsCategory && "kids-bg-animate"
-    )}>
+    <div className="container py-8">
        <div className="relative z-10">
         <Breadcrumb className="mb-8">
             <BreadcrumbList>
             <BreadcrumbItem>
-                <BreadcrumbLink href="/" className={cn(isSpecialCategory && "text-white/60 hover:text-white")}>Home</BreadcrumbLink>
+                <BreadcrumbLink href="/">Home</BreadcrumbLink>
             </BreadcrumbItem>
-            <BreadcrumbSeparator className={cn(isSpecialCategory && "text-white/60")} />
+            <BreadcrumbSeparator />
             <BreadcrumbItem>
-                <BreadcrumbLink href="/shop/featured" className={cn(isSpecialCategory && "text-white/60 hover:text-white")}>Shop</BreadcrumbLink>
+                <BreadcrumbLink href="/shop/featured">Shop</BreadcrumbLink>
             </BreadcrumbItem>
-            <BreadcrumbSeparator className={cn(isSpecialCategory && "text-white/60")} />
+            <BreadcrumbSeparator />
             <BreadcrumbItem>
-                <BreadcrumbPage className={cn(isSpecialCategory && "text-white")}>{categoryName}</BreadcrumbPage>
+                <BreadcrumbPage>{categoryName}</BreadcrumbPage>
             </BreadcrumbItem>
             </BreadcrumbList>
         </Breadcrumb>
         
-        <h1 className={cn("text-3xl font-bold tracking-tight mb-2", isSpecialCategory && "text-white animate-text-glow")}>{categoryName} Collection</h1>
-        <p className={cn("text-muted-foreground mb-8", isSpecialCategory && "text-white/80")}>
+        <h1 className="text-3xl font-bold tracking-tight mb-2">{categoryName} Collection</h1>
+        <p className="text-muted-foreground mb-8">
             Explore our curated collection of apparel for {category.toLowerCase() === 'all' ? 'everyone' : categoryName.toLowerCase()}.
         </p>
 
@@ -92,7 +83,7 @@ export default function CategoryPage() {
                 ))}
             </div>
         ) : (
-            <div className={cn("text-center py-16", isSpecialCategory && "text-white/80")}>
+            <div className="text-center py-16">
                 <h2 className="text-2xl font-semibold">No Products Found</h2>
                 <p className="mt-2">
                     There are currently no products in the {categoryName} collection.
