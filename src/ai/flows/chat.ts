@@ -8,6 +8,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import {products} from '@/lib/products';
 import {Message} from '@/components/chatbot/chatbot';
+import { googleAI } from '@genkit-ai/google-genai';
 
 
 const ChatInputSchema = z.object({
@@ -22,7 +23,7 @@ export type ChatOutput = z.infer<typeof ChatOutputSchema>;
 const chatPrompt = ai.definePrompt(
     {
       name: 'chatPrompt',
-      model: 'gemini-1.5-flash',
+      model: googleAI.model('gemini-1.5-flash'),
       input: {
         schema: ChatInputSchema,
       },

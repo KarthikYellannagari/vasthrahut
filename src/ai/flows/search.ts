@@ -7,6 +7,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import { products } from '@/lib/products';
+import { googleAI } from '@genkit-ai/google-genai';
 
 const ProductSearchInputSchema = z.object({
   query: z.string().describe("The user's search query for a product."),
@@ -22,7 +23,7 @@ export type ProductSearchOutput = z.infer<typeof ProductSearchOutputSchema>;
 const productSearchPrompt = ai.definePrompt(
   {
     name: 'productSearchPrompt',
-    model: 'gemini-1.5-flash',
+    model: googleAI.model('gemini-1.5-flash'),
     input: {
       schema: ProductSearchInputSchema,
     },
