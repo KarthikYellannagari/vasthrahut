@@ -5,7 +5,7 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 import { products } from '@/lib/products';
 
 const ProductSearchInputSchema = z.object({
@@ -22,7 +22,7 @@ export type ProductSearchOutput = z.infer<typeof ProductSearchOutputSchema>;
 const productSearchPrompt = ai.definePrompt(
   {
     name: 'productSearchPrompt',
-    model: 'gemini-1.5-flash-latest',
+    model: 'gemini-1.5-flash',
     input: {
       schema: ProductSearchInputSchema,
     },
