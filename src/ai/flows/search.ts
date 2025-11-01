@@ -9,20 +9,20 @@ import { z } from 'genkit';
 import { products } from '@/lib/products';
 
 const ProductSearchInputSchema = z.object({
-  query: z.string().describe('The user\'s search query for a product.'),
+  query: z.string().describe("The user's search query for a product."),
   productCatalog: z.string().describe('A JSON string of available products to search from.'),
 });
 export type ProductSearchInput = z.infer<typeof ProductSearchInputSchema>;
 
 const ProductSearchOutputSchema = z.object({
-  productIds: z.array(z.string()).describe('An array of product IDs that best match the user\'s query.'),
+  productIds: z.array(z.string()).describe("An array of product IDs that best match the user's query."),
 });
 export type ProductSearchOutput = z.infer<typeof ProductSearchOutputSchema>;
 
 const productSearchPrompt = ai.definePrompt(
   {
     name: 'productSearchPrompt',
-    model: 'gemini-1.5-pro-latest',
+    model: 'gemini-1.5-flash-latest',
     input: {
       schema: ProductSearchInputSchema,
     },
