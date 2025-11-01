@@ -439,7 +439,7 @@ export const products: Product[] = [
   // --- KIDS' COLLECTION ---
   {
     id: 'kids-tshirt-dino-graphic',
-    name: 'Boys Striped Polo Shirt',
+    name: 'Navy Blue T-Shirt',
     description: 'A classic and smart polo shirt for boys with stylish stripes. Made from soft cotton for all-day comfort.',
     price: 799,
     images: [{ url: 'https://i.pinimg.com/736x/fe/76/d6/fe76d64d1fd180f9e051af0be8f73da6.jpg', hint: 'boys polo shirt' }],
@@ -454,7 +454,7 @@ export const products: Product[] = [
   },
   {
     id: 'kids-dress-unicorn-pink',
-    name: 'Girls Denim & Tulle Dress',
+    name: 'Full-Sleeve Winter T-Shirt',
     description: 'A unique and fashionable dress for girls, combining a denim top with a playful tulle skirt. Perfect for parties.',
     price: 1299,
     images: [{ url: 'https://i.pinimg.com/1200x/81/02/b8/8102b8c9e9481e3437220ca0c7e2cf02.jpg', hint: 'girls denim dress' }],
@@ -469,7 +469,7 @@ export const products: Product[] = [
   },
   {
     id: 'kids-jeans-jogger-blue',
-    name: 'Boys Casual Check Shirt',
+    name: 'Black & White Casual Check Shirt',
     description: 'A cool and casual check shirt for boys. Can be worn buttoned up or open over a t-shirt for a layered look.',
     price: 899,
     images: [{ url: 'https://i.pinimg.com/736x/c4/fe/37/c4fe372e8bfbdc730726725bb312f799.jpg', hint: 'boys check shirt' }],
@@ -484,7 +484,7 @@ export const products: Product[] = [
   },
     {
     id: 'kids-jacket-puffer-yellow',
-    name: 'Girls Floral Print Dress',
+    name: 'White Floral Print Dress',
     description: 'A sweet and charming dress for girls with a beautiful floral print. Made from soft, breathable fabric for comfort.',
     price: 999,
     images: [{ url: 'https://i.pinimg.com/1200x/99/36/4d/99364da70e697916a14384a5f2c835a3.jpg', hint: 'girls floral dress' }],
@@ -499,7 +499,7 @@ export const products: Product[] = [
   },
   {
     id: 'kids-romper-striped-blue',
-    name: 'Toddler Boy Smart Outfit Set',
+    name: 'Cream Sweatshirt with Brown Pants',
     description: 'An adorable and smart outfit set for toddler boys, including a shirt, bow tie, and shorts. Perfect for special occasions.',
     price: 1499,
     images: [{ url: 'https://i.pinimg.com/1200x/5e/ac/81/5eac81dc440f9c2685c23da455d250fb.jpg', hint: 'toddler boy outfit' }],
@@ -514,7 +514,7 @@ export const products: Product[] = [
   },
   {
     id: 'kids-lehenga-ethnic-pink',
-    name: 'Girls Pink Ethnic Lehenga',
+    name: 'Casual T-Shirt',
     description: 'A beautiful pink and gold lehenga set for girls. Perfect for weddings, festivals, and special family gatherings.',
     price: 2499,
     images: [{ url: 'https://i.pinimg.com/736x/50/1c/17/501c17d1b55c33ff17c45545a28034cf.jpg', hint: 'kids ethnic lehenga' }],
@@ -529,7 +529,7 @@ export const products: Product[] = [
   },
   {
     id: 'kids-dungaree-set-white',
-    name: 'Girls White Dungaree Set',
+    name: 'Black Sleeveless Outfit',
     description: 'A cute and trendy dungaree set for girls with a simple white top. Fashionable and comfortable for play.',
     price: 1199,
     images: [{ url: 'https://i.pinimg.com/736x/d6/5d/0d/d65d0d33975ee7f96a2517a6c2fcdc6e.jpg', hint: 'girls dungaree' }],
@@ -544,7 +544,7 @@ export const products: Product[] = [
   },
   {
     id: 'kids-hoodie-set-grey',
-    name: 'Boys Grey Hoodie & Jogger Set',
+    name: 'Navy Blue Rich T-Shirt',
     description: 'A cool and comfortable hoodie and jogger set for boys. Perfect for sportswear or casual, everyday wear.',
     price: 1599,
     images: [{ url: 'https://i.pinimg.com/736x/bf/99/d2/bf99d2903bd396af204ec1eeef161561.jpg', hint: 'boys hoodie set' }],
@@ -559,7 +559,7 @@ export const products: Product[] = [
   },
   {
     id: 'kids-ethnic-kurta-boy',
-    name: 'Boys Traditional Kurta Set',
+    name: 'White Flounced Top with Embroidered Pants',
     description: 'An elegant traditional kurta set for boys. Ideal for festivals, weddings, and cultural events.',
     price: 1399,
     images: [{ url: 'https://i.pinimg.com/1200x/ec/af/ef/ecafef7cdde66cf56e132967ba67bd1d.jpg', hint: 'boys kurta' }],
