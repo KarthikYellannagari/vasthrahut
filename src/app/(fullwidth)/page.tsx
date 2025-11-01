@@ -1,4 +1,3 @@
-
 'use client';
 
 import { HeroSection } from '@/components/home/hero-section';
@@ -14,11 +13,13 @@ export default function HomePage() {
   }, []);
 
   return (
-    <>
+    <main className="flex-1">
       <HeroSection />
-      <FeaturedProducts products={featuredProducts} />
-      <CategoryLinks />
-      <AboutSummary />
-    </>
+      <div className="container">
+        <FeaturedProducts products={featuredProducts} />
+        <CategoryLinks />
+        <AboutSummary />
+      </div>
+    </main>
   );
 }
