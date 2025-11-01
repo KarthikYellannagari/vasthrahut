@@ -44,7 +44,7 @@ export default function RootLayout({
             <div vaul-drawer-wrapper="">
               <div className="relative flex min-h-screen flex-col">
                 <Header />
-                {children}
+                <div className="flex-1">{children}</div>
                 <Footer />
                 <Chatbot />
               </div>
