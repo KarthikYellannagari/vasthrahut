@@ -58,11 +58,11 @@ export function CategoryLinks() {
           }}
           className="w-full"
         >
-          <CarouselContent>
+          <CarouselContent className="-ml-2">
             {categories.map((category, index) => {
                 const image = PlaceHolderImages.find(img => img.id === category.imageId);
                 return (
-                <CarouselItem key={`${category.name}-${index}`} className="basis-full sm:basis-1/2 lg:basis-1/3">
+                <CarouselItem key={`${category.name}-${index}`} className="basis-full sm:basis-1/2 lg:basis-1/3 pl-2">
                      <div className="p-1">
                         <Link href={category.href} className="group/card block">
                             <Card className="relative overflow-hidden h-96">

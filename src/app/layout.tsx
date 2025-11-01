@@ -36,7 +36,7 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          'min-h-screen font-body antialiased overflow-x-hidden',
+          'min-h-screen font-body antialiased overflow-x-clip',
         )}
       >
         <FirebaseClientProvider>
