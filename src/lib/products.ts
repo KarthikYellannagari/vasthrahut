@@ -287,7 +287,7 @@ export const products: Product[] = [
   // --- WOMEN'S COLLECTION ---
   {
     id: 'women-dress-floral-maxi',
-    name: 'Bohemian Floral Maxi Dress',
+    name: 'Light Blue Shirt with White Pants',
     description: 'A stunning bohemian-style maxi dress with a vibrant floral print. Features a tiered skirt and a comfortable elastic waist.',
     price: 2999,
     images: [{ url: 'https://i.pinimg.com/736x/12/71/1d/12711dbe99873fa8319e235433381f33.jpg', hint: 'floral maxi dress' }],
@@ -302,7 +302,7 @@ export const products: Product[] = [
   },
   {
     id: 'women-top-lace-white',
-    name: 'Elegant White Lace Top',
+    name: 'White Lace Top',
     description: 'A delicate white lace top with intricate detailing. Perfect for pairing with skirts or jeans for a chic and feminine look.',
     price: 1599,
     images: [{ url: 'https://i.pinimg.com/736x/cd/db/d8/cddbd84b97bdc543cc0defd9a45eb493.jpg', hint: 'white lace top' }],
@@ -317,7 +317,7 @@ export const products: Product[] = [
   },
   {
     id: 'women-jeans-highwaist-blue',
-    name: 'High-Waist Skinny Jeans',
+    name: 'Green Frock',
     description: 'Flattering high-waist skinny jeans in a classic blue wash. Made with stretch denim for a perfect, comfortable fit.',
     price: 2299,
     images: [{ url: 'https://i.pinimg.com/736x/26/48/ee/2648ee08627d98a48733fe5ddd4eab4a.jpg', hint: 'high-waist jeans' }],
@@ -332,7 +332,7 @@ export const products: Product[] = [
   },
   {
     id: 'women-kurti-ethnic-green',
-    name: 'Ethnic Printed Green Kurti',
+    name: 'Green Ethnic Kurti',
     description: 'A beautiful green kurti with traditional ethnic prints. Made from soft cotton, it is perfect for daily wear or casual outings.',
     price: 1299,
     images: [{ url: 'https://i.pinimg.com/736x/c5/fb/2b/c5fb2ba7168dd9ab31256e6fb03befa7.jpg', hint: 'green ethnic kurti' }],
@@ -347,7 +347,7 @@ export const products: Product[] = [
   },
   {
     id: 'women-saree-silk-red',
-    name: 'Crimson Red Silk Saree',
+    name: 'Blue Printed Silk Dress',
     description: 'A luxurious crimson red saree crafted from pure silk, featuring an elegant gold border. Perfect for weddings and festive occasions.',
     price: 7999,
     images: [{ url: 'https://i.pinimg.com/736x/1a/c8/5a/1ac85ad6f65ee40169328991dc8be382.jpg', hint: 'red silk saree' }],
@@ -362,7 +362,7 @@ export const products: Product[] = [
   },
   {
     id: 'women-dress-little-black',
-    name: 'Classic Little Black Dress',
+    name: 'Red Floral Maxi Dress',
     description: 'A timeless and versatile little black dress with a modern A-line cut. A must-have in every woman\'s wardrobe for any occasion.',
     price: 3499,
     images: [{ url: 'https://i.pinimg.com/1200x/a2/db/f2/a2dbf2672a662dadd9e1f32c7bb61714.jpg', hint: 'little black dress' }],
@@ -377,7 +377,7 @@ export const products: Product[] = [
   },
   {
     id: 'women-skirt-pleated-midi',
-    name: 'Pleated Midi Skirt',
+    name: 'White Pleated Midi Skirt',
     description: 'An elegant and flowy pleated midi skirt in a beautiful blush pink. Perfect for both office wear and casual outings.',
     price: 1999,
     images: [{ url: 'https://i.pinimg.com/736x/79/dc/a5/79dca568cc244360c49b920e3170fd1d.jpg', hint: 'pleated midi skirt' }],
@@ -392,7 +392,7 @@ export const products: Product[] = [
   },
   {
     id: 'women-top-boho-white',
-    name: 'White Bohemian Peplum Top',
+    name: 'Brown Peplum Trench Dress',
     description: 'A charming white peplum top with bohemian embroidery and flared sleeves. A perfect top for a summer day out.',
     price: 1799,
     images: [{ url: 'https://i.pinimg.com/736x/fd/3c/12/fd3c12b45eb5e768c08ca8c0df79d866.jpg', hint: 'bohemian top' }],
@@ -407,7 +407,7 @@ export const products: Product[] = [
   },
   {
     id: 'women-jumpsuit-black-formal',
-    name: 'Formal Black Jumpsuit',
+    name: 'Black and White Jumpsuit',
     description: 'A sophisticated and chic black jumpsuit. It features a tailored fit and a wide-leg design, making it ideal for formal events or a power-packed day at the office.',
     price: 3899,
     images: [{ url: 'https://i.pinimg.com/736x/ed/55/5e/ed555e7c49efc0daf0317ec3efa0e692.jpg', hint: 'black jumpsuit' }],
@@ -422,7 +422,7 @@ export const products: Product[] = [
   },
   {
     id: 'women-dress-ethnic-blue',
-    name: 'Blue Ethnic Print Flared Dress',
+    name: 'Blue Ethnic Printed Flared Dress',
     description: 'A beautiful ankle-length dress in a rich blue with ethnic patterns. It has a flared silhouette and three-quarter sleeves, perfect for a graceful traditional look.',
     price: 2899,
     images: [{ url: 'https://i.pinimg.com/736x/25/a8/6c/25a86cbf30d686ca36ca45fc2ab7d2f7.jpg', hint: 'ethnic dress' }],
