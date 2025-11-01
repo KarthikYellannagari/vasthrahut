@@ -590,7 +590,7 @@ export const products: Product[] = [
   },
   {
     id: 'feat-2',
-    name: 'Formal Black Jumpsuit',
+    name: 'Black and White Jumpsuit',
     description: 'A sophisticated and chic black jumpsuit. It features a tailored fit and a wide-leg design, making it ideal for formal events or a power-packed day at the office.',
     price: 3899,
     images: [{ url: 'https://i.pinimg.com/736x/ed/55/5e/ed555e7c49efc0daf0317ec3efa0e692.jpg', hint: 'black jumpsuit' }],
@@ -604,7 +604,7 @@ export const products: Product[] = [
   },
    {
     id: 'feat-3',
-    name: 'Boys Traditional Kurta Set',
+    name: 'White Flounced Top with Embroidered Pants',
     description: 'An elegant traditional kurta set for boys. Ideal for festivals, weddings, and cultural events.',
     price: 1399,
     images: [{ url: 'https://i.pinimg.com/1200x/ec/af/ef/ecafef7cdde66cf56e132967ba67bd1d.jpg', hint: 'boys kurta' }],
@@ -618,7 +618,7 @@ export const products: Product[] = [
   },
   {
     id: 'feat-4',
-    name: 'Light Blue Ripped Denim Jeans',
+    name: 'Beige Casual Shirt',
     description: 'Add an edge to your look with these light blue ripped jeans. Styled with fashionable tears for a contemporary streetwear aesthetic.',
     price: 2299,
     images: [{ url: 'https://i.pinimg.com/736x/37/65/a7/3765a7c005bf6d7be7aa21845406f31f.jpg', hint: 'men fashion' }],
@@ -632,7 +632,7 @@ export const products: Product[] = [
   },
   {
     id: 'feat-5',
-    name: 'Crimson Red Silk Saree',
+    name: 'Blue Printed Silk Dress',
     description: 'A luxurious crimson red saree crafted from pure silk, featuring an elegant gold border. Perfect for weddings and festive occasions.',
     price: 7999,
     images: [{ url: 'https://i.pinimg.com/736x/1a/c8/5a/1ac85ad6f65ee40169328991dc8be382.jpg', hint: 'red silk saree' }],
