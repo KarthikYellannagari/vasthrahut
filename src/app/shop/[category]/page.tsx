@@ -57,8 +57,8 @@ export default function CategoryPage() {
   const isSpecialCategory = isMenCategory || isWomenCategory || isKidsCategory;
 
   return (
-    <div className={cn("relative container py-8 transition-all duration-300 overflow-hidden", 
-      isSpecialCategory && "cosmic-bg rounded-3xl my-4",
+    <div className={cn("relative container py-8 transition-all duration-300", 
+      isSpecialCategory && "cosmic-bg rounded-3xl",
       isKidsCategory && "kids-bg-animate"
     )}>
        <div className="relative z-10">
