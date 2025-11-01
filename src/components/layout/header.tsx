@@ -17,7 +17,6 @@ import { Logo } from "../logo";
 import { ThemeToggle } from "../theme-toggle";
 import { useCart } from "@/context/cart-context";
 import { Badge } from "../ui/badge";
-import { SearchDialog } from "../search-dialog";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +47,7 @@ export default function Header() {
       isScrolled ? "border-border/40 bg-background/80 backdrop-blur-lg" : "border-transparent"
     )}>
       <div className="container flex h-16 items-center">
-        {/* Left Section */}
+        {/* Left Section - Mobile Menu & Desktop Logo */}
         <div className="flex items-center">
             <Sheet>
                 <SheetTrigger asChild>
@@ -81,21 +80,26 @@ export default function Header() {
             </div>
         </div>
 
-        {/* Center Section - Search Bar */}
-        <div className="flex-1 flex justify-center px-4">
-          <div className="w-full max-w-md hidden sm:block">
-            <SearchDialog onSelectResult={() => {}} />
-          </div>
-          <div className="sm:hidden flex-1 flex justify-start">
-             <Logo />
-          </div>
+        {/* Center Section - Desktop Navigation */}
+        <nav className="hidden md:flex flex-1 justify-center items-center gap-6">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        
+        {/* Mobile Logo */}
+        <div className="md:hidden flex-1 flex justify-start items-center ml-4">
+          <Logo />
         </div>
 
         {/* Right Section */}
         <div className="flex items-center gap-1">
-          <div className="sm:hidden">
-            {/* TODO: Add a search icon button to open a modal on mobile */}
-          </div>
           <ThemeToggle />
           <Button variant="ghost" size="icon" asChild aria-label="User Account">
               <Link href="/login">
